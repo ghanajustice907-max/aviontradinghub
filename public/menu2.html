@@ -44,27 +44,27 @@
             color: #2d3748;
             -webkit-tap-highlight-color: transparent;
         }
-
+        
         .card-hover {
             transition: all 0.2s ease-in-out;
         }
-
+        
         .card-hover:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
             border-color: #cbd5e1;
         }
-
-        ::-webkit-scrollbar {
+        
+         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
-
-        ::-webkit-scrollbar-track {
+        
+         ::-webkit-scrollbar-track {
             background: #f1f1f1;
         }
-
-        ::-webkit-scrollbar-thumb {
+        
+         ::-webkit-scrollbar-thumb {
             background: #ccc;
             border-radius: 3px;
         }
@@ -92,8 +92,8 @@
                     <span class="flex flex-col leading-none">
                         <span class="whitespace-nowrap text-sm sm:text-base font-extrabold tracking-wide text-gray-900">
                             TRADE<span class="text-[#8b1d38]">XORA</span>
-                        </span>
-                        <span class="mt-1 text-[8px] font-semibold tracking-[0.2em] text-gray-500">
+                    </span>
+                    <span class="mt-1 text-[8px] font-semibold tracking-[0.2em] text-gray-500">
                             TRADING
                         </span>
                     </span>
@@ -223,8 +223,7 @@
                 <h3 class="text-lg font-black text-gray-900 tracking-tight">Insufficient Balance</h3>
                 <p class="text-xs text-gray-500">
                     Your balance is insufficient. Your real balance is
-                    <span id="insufficientBalanceLabel" class="font-extrabold text-red-600">$0.00</span>.
-                    A minimum of $10.00 is required to make a withdrawal. Please deposit first.
+                    <span id="insufficientBalanceLabel" class="font-extrabold text-red-600">$0.00</span>. A minimum of $10.00 is required to make a withdrawal. Please deposit first.
                 </p>
                 <div class="space-y-2">
                     <button onclick="closeInsufficientModal(); setWalletTab('deposit');" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold transition-all shadow-sm">
@@ -944,7 +943,10 @@
                 }
             } catch (e) { /* fall through to defaults */ }
             return {
-                balances: { Demo: 10000.00, Real: 0.00 },
+                balances: {
+                    Demo: 10000.00,
+                    Real: 0.00
+                },
                 activeType: 'Demo',
                 activeId: 'DNP142887'
             };
@@ -1417,6 +1419,16 @@
         function openMpesaModal() {
             if (selectedUsdAmount <= 0) {
                 showToast('Please select an amount first');
+                return;
+            }
+
+            // REDIRECT MODE: EcoCash and Credit Card go to their own deposit pages
+            if (selectedMethod === 'ecocash') {
+                window.location.href = '../ecocash/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
+                return;
+            }
+            if (selectedMethod === 'card') {
+                window.location.href = '../credit/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
                 return;
             }
 

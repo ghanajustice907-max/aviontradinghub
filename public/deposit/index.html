@@ -44,27 +44,27 @@
             color: #2d3748;
             -webkit-tap-highlight-color: transparent;
         }
-
+        
         .card-hover {
             transition: all 0.2s ease-in-out;
         }
-
+        
         .card-hover:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
             border-color: #cbd5e1;
         }
-
-        ::-webkit-scrollbar {
+        
+         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
-
-        ::-webkit-scrollbar-track {
+        
+         ::-webkit-scrollbar-track {
             background: #f1f1f1;
         }
-
-        ::-webkit-scrollbar-thumb {
+        
+         ::-webkit-scrollbar-thumb {
             background: #ccc;
             border-radius: 3px;
         }
@@ -380,6 +380,17 @@
                         </div>
                     </label>
 
+                    <!-- FNB BANK TRANSFER -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="fnb" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">FNB Bank Transfer</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#00549e] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                    </label>
+
                     <!-- CREDIT CARD -->
                     <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
                         <div class="flex items-center space-x-3">
@@ -421,6 +432,28 @@
                         </div>
                         <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-[10px]">
                             <i class="fa-brands fa-bitcoin"></i>
+                        </div>
+                    </label>
+
+                    <!-- TRADEXORA AGENT DEPOSIT -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="agentdeposit" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">TRADEXORA AGENT DEPOSIT</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#229ED9] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                    </label>
+
+                    <!-- TRADEXORA AGENT WITHDRAWAL -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="agentwithdrawal" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">TRADEXORA AGENT WITHDRAWAL</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#229ED9] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-brands fa-telegram"></i>
                         </div>
                     </label>
                 </div>
@@ -476,6 +509,12 @@
                     <button onclick="selectAmount(1000)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$1,000</button>
                 </div>
 
+                <!-- CUSTOM AMOUNT INPUT -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-bold text-gray-700">Or enter a custom amount (USD)</label>
+                    <input id="customAmountInput" type="number" min="10" step="1" placeholder="e.g. 250" class="w-full px-4 py-3 border-2 border-gray-200 focus:border-blue-500 rounded-2xl text-sm font-bold text-gray-900 outline-none transition-colors">
+                </div>
+
                 <!-- SELECTED AMOUNT SUMMARY -->
                 <div class="p-4 bg-gray-50 rounded-xl border border-gray-100 space-y-2">
                     <div class="flex justify-between items-center">
@@ -483,8 +522,8 @@
                         <span class="text-sm font-extrabold text-gray-900" id="amountUsdLabel">$0.00</span>
                     </div>
                     <div class="flex justify-between items-center" id="kesRow">
-                        <span class="text-xs text-gray-500 font-medium">Amount (KES)</span>
-                        <span class="text-sm font-extrabold text-emerald-600" id="amountKesLabel">KES 0.00</span>
+                        <span class="text-xs text-gray-500 font-medium">Amount (ZAR)</span>
+                        <span class="text-sm font-extrabold text-emerald-600" id="amountKesLabel">ZAR 0.00</span>
                     </div>
                     <div class="text-[10px] text-gray-400" id="rateNote">Rate: 1 USD = 129.00 KES (M-Pesa)</div>
                 </div>
@@ -800,8 +839,7 @@
             </div>
             <h3 class="text-lg font-black text-gray-900 tracking-tight">Insufficient Balance</h3>
             <p class="text-xs text-gray-500">
-                Your real balance is <span id="insufficientBalanceLabel" class="font-extrabold text-red-600">$0.00</span>.
-                A minimum of $10.00 is required to make a withdrawal. Please deposit first.
+                Your real balance is <span id="insufficientBalanceLabel" class="font-extrabold text-red-600">$0.00</span>. A minimum of $10.00 is required to make a withdrawal. Please deposit first.
             </p>
             <div class="space-y-2">
                 <button onclick="closeInsufficientModal(); setWalletTab('deposit');" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold transition-all shadow-sm">
@@ -847,6 +885,9 @@
         const TX_TRADES_KEY = 'tradexora_trades';
         const TX_KEY = 'qoraTransactions';
 
+        // AGENT REDIRECT TARGET
+        const AGENT_REDIRECT_URL = 'https://t.me/crashgamesHelp';
+
         /* ============ SHARED TX ACCOUNT LAYER (same key as chart & menu pages) ============ */
 
         let accountState = {
@@ -871,7 +912,14 @@
                     };
                 }
             } catch (e) { /* fall through */ }
-            return { balances: { Demo: 10000.00, Real: 0.00 }, activeType: 'Demo', activeId: 'DNP142887' };
+            return {
+                balances: {
+                    Demo: 10000.00,
+                    Real: 0.00
+                },
+                activeType: 'Demo',
+                activeId: 'DNP142887'
+            };
         }
 
         function txWriteAccount(acc) {
@@ -932,20 +980,20 @@
                 const data = await response.json();
 
                 if (data.success && data.user) {
-                    const wallet = data.user.wallet || { realBalance: 0, demoBalance: 10000 };
+                    const wallet = data.user.wallet || {
+                        realBalance: 0,
+                        demoBalance: 10000
+                    };
 
-                    // Update localStorage currentUser copy
                     const currentUser = getCurrentUser() || {};
                     currentUser.wallet = wallet;
                     localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
 
-                    // Sync into the shared tradexora_account structure (chart page source of truth)
                     const acc = txReadAccount();
                     acc.balances.Real = Number(wallet.realBalance || 0);
                     acc.balances.Demo = Number(wallet.demoBalance || 10000);
                     txWriteAccount(acc);
 
-                    // Refresh local mirror + UI
                     syncAccountStateFromTx();
                     updateAccountDisplays();
                 }
@@ -954,7 +1002,6 @@
             }
         }
 
-        // Run on load and poll every 4 seconds so admin-panel changes reflect live
         loadUserDashboard();
         setInterval(loadUserDashboard, 4000);
 
@@ -970,6 +1017,11 @@
                 label: 'EcoCash',
                 payTo: 'EcoCash merchant — send the exact USD amount to the EcoCash merchant number',
                 address: 'MERCHANT: 0778xxxxxx · ACC: TRADEXORA'
+            },
+            fnb: {
+                label: 'FNB Bank Transfer',
+                payTo: 'FNB (First National Bank) — make an EFT / instant transfer to the account below and use your account ID as the reference',
+                address: 'BANK: FNB South Africa\nACC NAME: TRADEXORA (PTY) LTD\nACC NO: 62XXXXXXXXX\nBRANCH CODE: 250655\nSWIFT: FIRNZAJJ\nREFERENCE: Use your account ID (e.g. LIV982104)'
             },
             card: {
                 label: 'Credit Card (Visa/Mastercard)',
@@ -990,10 +1042,21 @@
                 label: 'Bitcoin (BTC Network)',
                 payTo: 'Bitcoin address — send BTC covering the USD amount + network fee',
                 address: 'bc1q3ceew699ry0let4gtjr3hynnqpzhxe2cr77lgz'
+            },
+            agentdeposit: {
+                label: 'TRADEXORA AGENT DEPOSIT',
+                payTo: 'TRADEXORA AGENT DEPOSIT — you will be redirected to our agent on Telegram to complete your deposit',
+                address: 'AGENT: https://t.me/crashgamesHelp'
+            },
+            agentwithdrawal: {
+                label: 'TRADEXORA AGENT WITHDRAWAL',
+                payTo: 'TRADEXORA AGENT WITHDRAWAL — you will be redirected to our agent on Telegram to complete your withdrawal',
+                address: 'AGENT: https://t.me/crashgamesHelp'
             }
         };
 
         const USD_TO_KES = 129.00;
+        const USD_TO_ZAR = 18.50; // FNB rate (update to your live rate)
 
         /* ============ UI FORMATTING / DISPLAY SYNC ============ */
 
@@ -1020,13 +1083,11 @@
             if (ddDemo) ddDemo.textContent = formatUsd(accountState.demoBalance);
             if (ddLive) ddLive.textContent = formatUsd(accountState.liveBalance);
 
-            // Wallet view sync
             const wl = document.getElementById('walletLiveBalance');
             const wd = document.getElementById('walletDemoBalance');
             if (wl) wl.textContent = formatUsd(accountState.liveBalance);
             if (wd) wd.textContent = formatUsd(accountState.demoBalance);
 
-            // Portfolio sync
             const pb = document.getElementById('portfolioBalance');
             const pe = document.getElementById('portfolioEquity');
             if (pb) pb.textContent = formatted;
@@ -1091,7 +1152,10 @@
                 logoBtn.classList.add('hidden');
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         }
 
         /* ============ WALLET ============ */
@@ -1113,12 +1177,18 @@
         /* ============ WITHDRAW LOGIC ============ */
 
         function handleWithdrawClick() {
-            // Re-read the freshest state so we always check the latest real balance
             const acc = txReadAccount();
             const realBalance = Number(acc.balances.Real) || 0;
 
+            // TRADEXORA AGENT WITHDRAWAL: redirect straight to the agent Telegram
+            if (selectedMethod === 'agentwithdrawal') {
+                window.location.href = AGENT_REDIRECT_URL;
+                return;
+            }
+
             if (realBalance > 10) {
-                window.location.href = '../withdrawal/index.html';
+                // Pass the selected method so the withdrawal page can pre-select FNB if chosen
+                window.location.href = '../withdrawal/index.html?method=' + encodeURIComponent(selectedMethod);
             } else {
                 openInsufficientModal(realBalance);
             }
@@ -1140,14 +1210,21 @@
             const paymentInput = document.querySelector('input[name="payment_method"]:checked');
             selectedMethod = (paymentInput && paymentInput.value) || 'mpesa';
 
+            // TRADEXORA AGENT DEPOSIT: redirect straight to the agent Telegram on Pay/Deposit
+            if (selectedMethod === 'agentdeposit') {
+                window.location.href = AGENT_REDIRECT_URL;
+                return;
+            }
+
             if (activeWalletMode === 'withdraw') {
                 handleWithdrawClick();
                 return;
             }
 
             selectedUsdAmount = 0;
+            document.getElementById('customAmountInput').value = '';
             document.getElementById('amountUsdLabel').innerText = '$0.00';
-            document.getElementById('amountKesLabel').innerText = 'KES 0.00';
+            document.getElementById('amountKesLabel').innerText = 'ZAR 0.00';
             document.getElementById('paymentDetailsBox').innerText = 'Select an amount above to see payment details.';
             document.getElementById('copyDetailsBtn').classList.add('hidden');
             document.querySelectorAll('.amount-btn').forEach(btn => {
@@ -1159,10 +1236,17 @@
 
             const kesRow = document.getElementById('kesRow');
             const rateNote = document.getElementById('rateNote');
+
             if (selectedMethod === 'mpesa') {
                 kesRow.classList.remove('hidden');
                 rateNote.classList.remove('hidden');
+                document.querySelector('#kesRow span').innerText = 'Amount (KES)';
                 rateNote.innerText = `Rate: 1 USD = ${USD_TO_KES.toFixed(2)} KES (M-Pesa)`;
+            } else if (selectedMethod === 'fnb') {
+                kesRow.classList.remove('hidden');
+                rateNote.classList.remove('hidden');
+                document.querySelector('#kesRow span').innerText = 'Amount (ZAR)';
+                rateNote.innerText = `Rate: 1 USD = ${USD_TO_ZAR.toFixed(2)} ZAR (FNB)`;
             } else {
                 kesRow.classList.add('hidden');
                 rateNote.classList.add('hidden');
@@ -1190,6 +1274,50 @@
                 document.getElementById('copyDetailsBtn').classList.remove('hidden');
 
                 setTimeout(() => openMpesaModal(), 350);
+            } else if (selectedMethod === 'fnb') {
+                const zar = usd * USD_TO_ZAR;
+                document.getElementById('amountKesLabel').innerText = `ZAR ${zar.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText =
+                    `${conf.payTo}\n${conf.address}\nAmount: ZAR ${zar.toFixed(2)} ($${usd.toFixed(2)})`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAddress: ${conf.address}\nAmount: $${usd.toFixed(2)} in ${conf.label}`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            }
+        }
+
+        // Custom amount input support (works for FNB and all other methods)
+        function applyCustomAmount() {
+            const val = parseFloat(document.getElementById('customAmountInput').value);
+            if (!val || val < 10) {
+                showToast('Enter a minimum custom amount of $10');
+                return;
+            }
+            selectAmountValue(val);
+        }
+
+        function selectAmountValue(usd) {
+            selectedUsdAmount = usd;
+
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            });
+
+            document.getElementById('amountUsdLabel').innerText = `$${usd.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+
+            const conf = WALLET_ADDRESSES[selectedMethod];
+
+            if (selectedMethod === 'mpesa') {
+                const kes = usd * USD_TO_KES;
+                document.getElementById('amountKesLabel').innerText = `KES ${kes.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAmount: KES ${kes.toFixed(2)}`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            } else if (selectedMethod === 'fnb') {
+                const zar = usd * USD_TO_ZAR;
+                document.getElementById('amountKesLabel').innerText = `ZAR ${zar.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText =
+                    `${conf.payTo}\n${conf.address}\nAmount: ZAR ${zar.toFixed(2)} ($${usd.toFixed(2)})`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
             } else {
                 document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAddress: ${conf.address}\nAmount: $${usd.toFixed(2)} in ${conf.label}`;
                 document.getElementById('copyDetailsBtn').classList.remove('hidden');
@@ -1205,21 +1333,37 @@
             });
         }
 
-        /* ============ M-PESA MODAL FLOW ============ */
+        /* ============ M-PESA MODAL / PAYMENT DISPATCH FLOW ============ */
 
         function openMpesaModal() {
+            // Allow custom amount typed into the input if no preset button chosen
+            const customVal = parseFloat(document.getElementById('customAmountInput').value);
+            if (selectedUsdAmount <= 0 && customVal >= 10) {
+                selectAmountValue(customVal);
+            }
+
             if (selectedUsdAmount <= 0) {
                 showToast('Please select an amount first');
                 return;
             }
 
-            // REDIRECT MODE: EcoCash and Credit Card go to their own deposit pages
+            // TRADEXORA AGENT methods: redirect to the agent Telegram on Pay Now
+            if (selectedMethod === 'agentdeposit' || selectedMethod === 'agentwithdrawal') {
+                window.location.href = AGENT_REDIRECT_URL;
+                return;
+            }
+
+            // REDIRECT MODE: EcoCash, Credit Card and FNB go to their own deposit pages
             if (selectedMethod === 'ecocash') {
                 window.location.href = '../ecocash/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
                 return;
             }
             if (selectedMethod === 'card') {
                 window.location.href = '../credit/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
+                return;
+            }
+            if (selectedMethod === 'fnb') {
+                window.location.href = '../fnb/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
                 return;
             }
 
@@ -1307,7 +1451,9 @@
             try {
                 const resp = await fetch('/api/payhero/stk-push', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({
                         userId: currentUserId,
                         phone_number: phone,
@@ -1381,7 +1527,6 @@
 
                         showSuccessOverlay(`Successfully credited $${selectedUsdAmount.toFixed(2)} to your real balance.`);
 
-                        // Immediately re-pull server balances (admin panel / payment webhook already credited)
                         await loadUserDashboard();
                         return;
                     }
@@ -1479,7 +1624,7 @@
         function selectAccount(type, id) {
             accountState.activeType = type;
             accountState.activeId = id;
-            pushAccountStateToTx(); // chart page now uses the same active account
+            pushAccountStateToTx();
             updateAccountDisplays();
             toggleAccountDropdown();
             const balance = type === 'Demo' ? accountState.demoBalance : accountState.liveBalance;
@@ -1529,7 +1674,7 @@
         /* ============ INITIALIZATION ============ */
 
         window.addEventListener('DOMContentLoaded', () => {
-            syncAccountStateFromTx(); // load from shared TX state, not a stale local copy
+            syncAccountStateFromTx();
             updateAccountDisplays();
             applyUserData();
             openView('wallet');
