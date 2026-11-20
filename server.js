@@ -67,5 +67,5 @@ app.use((req, res) => {
 // ---- Start Server ----
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT} (Using Local NeDB Database)`);
+    console.log(`🚀 Server running on port ${PORT} (Safaricom Daraja + Local NeDB Database)`);
 });
