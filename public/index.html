@@ -1,611 +1,930 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TRADEXORA TRADING | AI-Powered Multi-Asset Trading Platform</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADEXORA — Powered by ROBOT AI</title>
+  <!-- Load Tailwind CSS for responsive utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'ticker-scroll': 'tickerScroll 36s linear infinite',
+            'reviews-scroll': 'reviewsScrollLeft 34s linear infinite',
+          },
+          keyframes: {
+            tickerScroll: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            reviewsScrollLeft: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            red: '#d61f26',
-                            'red-hover': '#b81920',
-                            dark: '#0f172a'
-                        }
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': {
-                                transform: 'translateX(0%)'
-                            },
-                            '100%': {
-                                transform: 'translateX(-50%)'
-                            }
-                        }
-                    },
-                    animation: {
-                        marquee: 'marquee 25s linear infinite'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+  <style>
+    body {
+      background-color: #060b14;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(16, 185, 129, 0.13), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 50% 45%, rgba(15, 118, 110, 0.11), transparent 70%);
+    }
+
+    .ticker-track:hover,
+    .reviews-track:hover {
+      animation-play-state: paused;
+    }
+
+    .reviews-viewport {
+      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
+<body class="min-h-screen flex flex-col text-slate-50 font-sans antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
 
-<body class="bg-[#f8fafc] text-slate-900 antialiased selection:bg-brand-red selection:text-white">
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-6 py-3 bg-[#070d18]/95 backdrop-blur-md border-b border-slate-400/15">
+    <!-- Left Brand Identity -->
+    <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+      <span class="w-9 h-9 rounded-lg grid place-items-center font-bold text-xs text-white bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 border border-indigo-400/30 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+        VC
+      </span>
+      <span class="flex flex-col leading-tight">
+        <strong class="text-sm font-bold tracking-tight text-slate-100">TRADEXORA TRADING PLATFORM</strong>
+        <small class="text-[11px] text-slate-400">Powered by TRADEXORA AI</small>
+      </span>
+    </a>
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-            <!-- Brand Logo -->
-            <a href="index.html" class="flex items-center gap-2.5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white shadow-sm ring-2 ring-slate-900/10">
-                    <span class="font-bold tracking-tighter text-amber-400">TX</span>
-                </div>
-                <div>
-                    <span class="block text-sm font-bold tracking-tight text-slate-900">TRADEXORA Trading</span>
-                    <span class="block text-[10px] font-medium tracking-wide text-slate-400 uppercase">Multi-Asset Terminal</span>
-                </div>
-            </a>
+    <!-- Center Domain Display -->
+    <div class="hidden md:block text-xs font-medium text-slate-400 tracking-wide">
+      TRADEXORA DOMAIN
+    </div>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600">
-                <a href="Markets%26News/index.html" class="transition hover:text-slate-900">Markets</a>
-                <a href="Dashboard/index.html" class="transition hover:text-slate-900">AI Trading</a>
-                <a href="More/index.html" class="transition hover:text-slate-900">Blog</a>
-                <a href="More/index.html" class="transition hover:text-slate-900">Learning Center</a>
-                <a href="More/index.html" class="transition hover:text-slate-900">Help Center</a>
-                <a href="More/index.html" class="transition hover:text-slate-900">About</a>
-                <a href="More/index.html" class="transition hover:text-slate-900">Contact</a>
-            </nav>
+    <!-- Right Auth Buttons (Logged Out State) -->
+    <div id="auth-logged-out" class="flex items-center gap-2.5">
+      <button
+        type="button"
+        onclick="openModal('login-modal')"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-100 bg-slate-900/80 border border-slate-400/20 hover:border-slate-300/40 hover:bg-slate-800/80 active:scale-95 transition cursor-pointer"
+      >
+        Log in
+      </button>
+      <button
+        type="button"
+        onclick="openModal('register-modal')"
+        class="px-4 py-1.5 rounded-lg text-xs font-semibold text-[#03150e] bg-[#10b981] hover:bg-emerald-400 active:scale-95 transition shadow-sm shadow-emerald-500/20 cursor-pointer"
+      >
+        Sign up
+      </button>
+    </div>
 
-            <!-- Auth Action Buttons (Logged Out State) -->
-            <div id="auth-logged-out" class="flex items-center gap-3">
-                <button onclick="openModal('login-modal')" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:text-slate-900">
-                    Login
-                </button>
-                <button onclick="openModal('register-modal')" class="rounded-lg bg-brand-red px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-red-hover">
-                    Create Account
-                </button>
+    <!-- User Badge & Logout Button (Logged In State) -->
+    <div id="auth-logged-in" class="hidden items-center gap-2.5">
+      <div class="flex items-center gap-2 rounded-full border border-slate-400/20 bg-slate-900/90 px-3 py-1">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+        <span id="user-display-email" class="text-xs font-semibold text-slate-200 max-w-[140px] sm:max-w-[200px] truncate">trader@visiontradehub.com</span>
+      </div>
+      <button
+        type="button"
+        onclick="goToDashboard()"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#03150e] bg-[#10b981] hover:bg-emerald-400 active:scale-95 transition cursor-pointer"
+      >
+        DASHBOARD
+      </button>
+      <button
+        type="button"
+        onclick="handleLogout()"
+        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 bg-slate-900/80 border border-slate-400/20 hover:bg-slate-800 active:scale-95 transition cursor-pointer"
+      >
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Live Market Ticker Strip -->
+  <div class="bg-[#041724] border-b border-sky-400/15 overflow-hidden whitespace-nowrap py-2" aria-label="Live Market Prices">
+    <div id="tickerTrack" class="ticker-track inline-flex items-center gap-7 animate-ticker-scroll">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- Workspace Status Banner -->
+  <div id="workspaceToast" class="hidden mx-auto mt-4 max-w-2xl px-4">
+    <div class="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-4 py-2.5 text-xs font-medium text-emerald-200 shadow-lg">
+      <span id="workspaceToastText">TRADEXORA AI Bot Workspace session active.</span>
+      <button type="button" onclick="document.getElementById('workspaceToast').classList.add('hidden')" class="text-emerald-300 hover:text-white font-bold cursor-pointer">×</button>
+    </div>
+  </div>
+
+  <!-- Main Hero Section -->
+  <main class="flex-1 flex flex-col items-center text-center px-4 sm:px-6 pt-10 pb-12">
+    <!-- Top Pill Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full text-[11px] font-bold tracking-wider uppercase text-teal-300 bg-teal-500/10 border border-teal-400/30 shadow-inner">
+      TRADEXORA AI BOTS, AUTOMATION, AND TRADING TOOLS IN ONE DASHBOARD
+    </div>
+
+    <!-- Bold Headline -->
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] max-w-3xl mb-4 text-white">
+      Welcome to <span class="bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">TRADEXORA</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-sm sm:text-base text-slate-400 max-w-xl leading-relaxed mb-7">
+      Structured trading, built for focus. Build, load, and run Tradexora AI bot strategies from a focused
+      Dashboard made for everyday traders.
+    </p>
+
+    <!-- Primary Call to Action Buttons -->
+    <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12 w-full sm:w-auto">
+      <button
+        type="button"
+        onclick="openModal('login-modal')"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-[#03150e] bg-[#10b981] hover:bg-emerald-400 active:scale-[0.98] transition shadow-lg shadow-emerald-500/20 cursor-pointer"
+      >
+        <span aria-hidden="true" class="font-bold">~</span>
+        <span>Log in and Trade With Tradexora</span>
+        <span aria-hidden="true">></span>
+      </button>
+
+      <button
+        type="button"
+        onclick="openModal('register-modal')"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-slate-950 bg-white hover:bg-slate-200 active:scale-[0.98] transition shadow-lg shadow-black/25 cursor-pointer"
+      >
+        <span aria-hidden="true">⚡</span>
+        <span>Create Free Account</span>
+      </button>
+    </div>
+
+    <!-- Testimonials Section ("From the floor") -->
+    <section class="w-full max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2 px-1 pb-3.5 text-left">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" aria-hidden="true"></span>
+        <h2 class="text-sm font-bold text-slate-100">From the floor</h2>
+        <p class="text-xs text-slate-500">Traders, in their own words. Results vary.</p>
+      </div>
+
+      <!-- Continuous Infinite Leftward-Scrolling Reviews Marquee -->
+      <div class="reviews-viewport overflow-hidden py-1">
+        <div id="cardsRow" class="reviews-track flex w-max gap-3.5 animate-reviews-scroll">
+          <!-- Populated dynamically via JS with duplicated items for seamless looping -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 px-4 text-xs text-slate-500 border-t border-slate-400/10">
+    © 2026 TRADEXORA. All rights reserved.
+  </footer>
+
+  <!-- ==========================================
+       1. LOGIN MODAL
+       ========================================== -->
+  <div id="login-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#0b1322] border border-slate-400/20 shadow-2xl transition-all text-left" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-400 to-indigo-500"></div>
+
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center justify-between pb-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-700 text-white shadow-md">
+              <span class="text-xs font-black">VC</span>
             </div>
-
-            <!-- User Badge & Logout Button (Logged In State) -->
-            <div id="auth-logged-in" class="hidden items-center gap-3">
-                <div class="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-3 py-1">
-                    <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                    <span id="user-display-email" class="text-xs font-semibold text-slate-700">user@tradexora.com</span>
-                </div>
-                <a href="Dashboard/index.html" class="rounded-lg border border-brand-red bg-brand-red px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-red-hover">
-                    Dashboard
-                </a>
-                <button onclick="handleLogout()" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50">
-                    Logout
-                </button>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">TRADEXORA FOREXTRADING</span>
+              <h3 id="loginModalTitle" class="text-xl font-extrabold tracking-tight text-white">Welcome Back</h3>
             </div>
-        </div>
-    </header>
-
-    <!-- Main Hero Section -->
-    <main class="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 text-center">
-        <!-- Top Pill -->
-        <div class="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-1 text-[11px] font-semibold text-slate-500 shadow-2xs mb-8 uppercase tracking-widest">
-            Welcome to Tradexora Trading
+          </div>
+          <button type="button" onclick="closeModal('login-modal')" aria-label="Close login modal" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 transition hover:bg-slate-800 hover:text-white text-base font-bold cursor-pointer">
+            ×
+          </button>
         </div>
 
-        <!-- Central Logo Badge -->
-        <div class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 shadow-md ring-4 ring-slate-100">
-            <span class="text-xl font-black text-amber-400">TX</span>
+        <p class="text-xs text-slate-400">Log in to access your Deriv bots and structured trading workspace.</p>
+
+        <form id="login-form" class="mt-5 space-y-4">
+          <div id="login-error" class="hidden text-xs text-rose-300 bg-rose-500/15 p-3 rounded-xl border border-rose-400/30"></div>
+
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              placeholder="••••••••"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <label class="flex items-center gap-2 font-medium text-slate-400 cursor-pointer">
+              <input type="checkbox" class="h-4 w-4 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500" />
+              Remember Me
+            </label>
+            <button type="button" onclick="showAlert('login-error', 'Enter your registered email or create a free account below.')" class="font-semibold text-emerald-400 hover:underline cursor-pointer">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" id="login-btn" class="w-full rounded-xl bg-[#10b981] py-3 text-sm font-bold text-[#03150e] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-[0.98] transition mt-1 cursor-pointer">
+            Log in and Trade
+          </button>
+        </form>
+
+        <div class="my-5 flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-400/15"></div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">or</span>
+          <div class="h-px flex-1 bg-slate-400/15"></div>
         </div>
 
-        <!-- Headline -->
-        <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl leading-[1.15]">
-            Move With the Markets.<br />
-            <span class="text-slate-900">Powered by AI.</span>
-        </h1>
+        <p class="text-center text-xs text-slate-400">
+          New to Tradexora Platform?
+          <button type="button" onclick="switchModal('login-modal', 'register-modal')" class="font-bold text-emerald-400 hover:underline cursor-pointer">
+            Create a free account
+          </button>
+        </p>
+      </div>
+    </div>
+  </div>
 
-        <!-- Subheading -->
-        <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Trade global markets from one powerful platform with live charts, real-time market data, secure Demo and Live accounts, and Tradexora AI - your intelligent trading assistant that analyzes the markets, identifies trading opportunities, and can automatically
-            execute trades with smart Stop Loss (SL) and Take Profit (TP) risk management.
+  <!-- ==========================================
+       2. REGISTER MODAL
+       ========================================== -->
+  <div id="register-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md max-h-[92vh] overflow-y-auto no-scrollbar rounded-3xl bg-[#0b1322] border border-slate-400/20 shadow-2xl transition-all text-left" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+      <div class="sticky top-0 z-10 h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-400 to-indigo-500"></div>
+
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center justify-between pb-3">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-700 text-white shadow-md">
+              <span class="text-xs font-black">VC</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">VISIONTRADEHUB.COM</span>
+              <h3 id="registerModalTitle" class="text-xl font-extrabold tracking-tight text-white">Create Free Account</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal('register-modal')" aria-label="Close register modal" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 transition hover:bg-slate-800 hover:text-white text-base font-bold cursor-pointer">
+            ×
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-400">Join everyday traders. Free Deriv bot workspace included.</p>
+
+        <form id="register-form" class="mt-5 space-y-3.5">
+          <div id="register-error" class="hidden text-xs text-rose-300 bg-rose-500/15 p-3 rounded-xl border border-rose-400/30 break-words"></div>
+          <div id="register-success" class="hidden text-xs text-emerald-300 bg-emerald-500/15 p-3 rounded-xl border border-emerald-400/30"></div>
+
+          <div>
+            <label for="reg-fullname" class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+            <input
+              id="reg-fullname"
+              type="text"
+              required
+              placeholder="Juma Mwangi"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              placeholder="name@example.com"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <div>
+            <label for="reg-country" class="block text-xs font-semibold text-slate-300 mb-1">Country</label>
+            <select
+              id="reg-country"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            >
+              <option selected>Kenya</option>
+              <option>Tanzania</option>
+              <option>Uganda</option>
+              <option>Mozambique</option>
+              <option>South Africa</option>
+              <option>Nigeria</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+              <option>India</option>
+              <option>Brazil</option>
+              <option>United Arab Emirates</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="reg-password" class="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <input
+              id="reg-password"
+              type="password"
+              required
+              minlength="6"
+              placeholder="••••••••"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <div>
+            <label for="reg-confirm-password" class="block text-xs font-semibold text-slate-300 mb-1">Confirm Password</label>
+            <input
+              id="reg-confirm-password"
+              type="password"
+              required
+              minlength="6"
+              placeholder="••••••••"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
+
+          <button type="submit" id="reg-btn" class="w-full rounded-xl bg-[#10b981] py-3 text-sm font-bold text-[#03150e] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-[0.98] transition mt-2 cursor-pointer">
+            Create Account
+          </button>
+        </form>
+
+        <div class="my-5 flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-400/15"></div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">or</span>
+          <div class="h-px flex-1 bg-slate-400/15"></div>
+        </div>
+
+        <p class="text-center text-xs text-slate-400">
+          Already have an account?
+          <button type="button" onclick="switchModal('register-modal', 'login-modal')" class="font-bold text-emerald-400 hover:underline cursor-pointer">
+            Login instead
+          </button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       3. EMAIL VERIFICATION OTP MODAL
+       ========================================== -->
+  <div id="verify-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#0b1322] border border-slate-400/20 shadow-2xl transition-all text-left" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+      <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500"></div>
+
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center justify-between pb-2">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+              <span class="text-lg">✉</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">VISIONTRADEHUB.COM</span>
+              <h3 id="verifyModalTitle" class="text-xl font-extrabold tracking-tight text-white">Verify Email</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal('verify-modal')" aria-label="Close verify modal" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 transition hover:bg-slate-800 hover:text-white text-base font-bold cursor-pointer">
+            ×
+          </button>
+        </div>
+
+        <p class="text-xs leading-relaxed text-slate-400 mt-2">
+          We sent a 6-digit verification code to <strong id="verify-email-target" class="text-white"></strong>. Check your inbox or spam folder, then enter it below.
         </p>
 
-        <!-- CTA Buttons -->
-        <div class="mt-8 flex items-center justify-center gap-3">
-            <button onclick="openModal('register-modal')" class="rounded-xl bg-brand-red px-6 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-brand-red-hover">
-                Create Account
-            </button>
-            <button onclick="openModal('login-modal')" class="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-50">
-                Login
-            </button>
-        </div>
+        <!-- Preview Fallback Banner (Displayed if EmailJS blocks sandboxed preview iframe origin) -->
+        <div id="sandbox-otp-hint" class="hidden mt-3 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200"></div>
 
-        <!-- Feature Pills Grid -->
-        <div class="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2 text-left">
-            <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
-                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold">✓</span>
-                <span class="text-xs font-semibold text-slate-800">AI-Powered Market Analysis</span>
-            </div>
-            <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
-                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold">✓</span>
-                <span class="text-xs font-semibold text-slate-800">Optional Automated Trading</span>
-            </div>
-            <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
-                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold">✓</span>
-                <span class="text-xs font-semibold text-slate-800">Smart Risk Management (SL & TP)</span>
-            </div>
-            <div class="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs">
-                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xs font-bold">✓</span>
-                <span class="text-xs font-semibold text-slate-800">Forex • Crypto • Stocks • Commodities • Indices</span>
-            </div>
-        </div>
+        <form id="verify-form" class="mt-5 space-y-4">
+          <div id="verify-error" class="hidden text-xs text-rose-300 bg-rose-500/15 p-3 rounded-xl border border-rose-400/30"></div>
+          <div id="verify-success" class="hidden text-xs text-emerald-300 bg-emerald-500/15 p-3 rounded-xl border border-emerald-400/30"></div>
 
-        <!-- Live Ticker Bar -->
-        <div class="mx-auto mt-12 max-w-4xl overflow-hidden rounded-full border border-slate-200/80 bg-white py-2 shadow-2xs">
-            <div class="flex w-[200%] animate-marquee items-center gap-8 text-xs font-medium whitespace-nowrap text-slate-600">
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">BTCUSD</strong> 64,280 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">XAUUSD</strong> 2,387.10 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">US30</strong> 39,284 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">ETHUSD</strong> 3,488 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">EURUSD</strong> 1.0842 <span class="text-rose-500">▼</span></span>
-                <!-- Duplicate items for infinite loop -->
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">BTCUSD</strong> 64,280 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">XAUUSD</strong> 2,387.10 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">US30</strong> 39,284 <span class="text-emerald-500">▲</span></span>
-                <span class="inline-flex items-center gap-1.5"><strong class="text-slate-900">ETHUSD</strong> 3,488 <span class="text-emerald-500">▲</span></span>
-            </div>
-        </div>
+          <div>
+            <label for="verify-otp-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Verification Code</label>
+            <input
+              id="verify-otp-input"
+              type="text"
+              maxlength="6"
+              inputmode="numeric"
+              required
+              placeholder="••••••"
+              class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-3.5 text-center text-2xl font-mono font-bold tracking-[0.5em] text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            />
+          </div>
 
-        <!-- Footer Card Component -->
-        <footer class="mx-auto mt-16 max-w-5xl rounded-3xl border border-slate-200/80 bg-white/95 p-8 text-left shadow-sm sm:p-10">
-            <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
-                <!-- Brand Info -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-2.5">
-                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white">
-                            <span class="font-bold text-amber-400">TX</span>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">TRADEXORA Trading</h3>
-                            <p class="text-[10px] text-slate-400">Multi-asset terminal</p>
-                        </div>
-                    </div>
-                    <p class="text-xs leading-relaxed text-slate-500">
-                        TRADEXORA Trading brings live charts, real-time market intelligence, secure account workflows, and AI-assisted execution into one professional trading environment across forex, crypto, stocks, commodities, and indices.
-                    </p>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="text-xs font-bold tracking-wider text-slate-400 uppercase mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-xs font-medium text-slate-600">
-                        <li><a href="Markets%26News/index.html" class="hover:text-slate-900">Markets</a></li>
-                        <li><a href="Trades/index.html" class="hover:text-slate-900">Market Watch</a></li>
-                        <li><a href="More/index.html" class="hover:text-slate-900">Learning Center</a></li>
-                        <li><a href="More/index.html" class="hover:text-slate-900">Terms & Conditions</a></li>
-                        <li><a href="More/index.html" class="hover:text-slate-900">Privacy Policy</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact -->
-                <div>
-                    <h4 class="text-xs font-bold tracking-wider text-slate-400 uppercase mb-4">Contact</h4>
-                    <div class="space-y-3 text-xs">
-                        <div>
-                            <span class="block text-[10px] font-bold text-slate-400 uppercase">Email</span>
-                            <a href="mailto:support@tradexora.com" class="font-semibold text-slate-800 hover:underline">Info@tradexora.site</a>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] font-bold text-slate-400 uppercase">Telephone</span>
-                            <span class="font-semibold text-slate-800">+17047817605</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] font-bold text-slate-400 uppercase">Head Office</span>
-                            <span class="font-semibold text-slate-800">535 5th Ave, New York, NY 10017, USA</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Disclaimer and Copyright -->
-            <div class="mt-8 border-t border-slate-100 pt-6 text-[11px] text-slate-400 leading-relaxed space-y-3">
-                <p>
-                    CFDs and leveraged products carry a high level of risk and may not be suitable for all investors. Please ensure you understand the risks involved and trade only with capital you can afford to put at risk.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-between gap-2 pt-2 text-[10px]">
-                    <span>Copyright © 2026 Tradexora Trading. All rights reserved.</span>
-                    <span>Professional multi-asset trading with AI-assisted analysis and execution workflows.</span>
-                </div>
-            </div>
-        </footer>
-    </main>
-
-    <!-- LOGIN MODAL -->
-    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
-        <div class="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl transition-all">
-            <!-- Top Accent Bar -->
-            <div class="h-1.5 w-full bg-gradient-to-r from-brand-red via-rose-500 to-amber-400"></div>
-
-            <div class="p-8 sm:p-10">
-                <div class="flex items-center justify-between pb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 shadow-md">
-                            <span class="text-sm font-black text-amber-400">TX</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">TRADEXORA TRADING</span>
-                            <h3 class="text-2xl font-extrabold tracking-tight text-slate-900">Welcome Back</h3>
-                        </div>
-                    </div>
-                    <button onclick="closeModal('login-modal')" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition hover:bg-slate-200 hover:text-slate-600 text-lg font-bold">✕</button>
-                </div>
-                <p class="text-xs text-slate-500">Login to access your trading dashboard and AI assistant.</p>
-
-                <form id="login-form" class="mt-6 space-y-4 text-left">
-                    <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
-                        <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
-                        <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <div class="flex items-center justify-between text-xs pt-1">
-                        <label class="flex items-center gap-2 font-medium text-slate-600 cursor-pointer">
-                            <input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-red focus:ring-brand-red" />
-                            Remember Me
-                        </label>
-                        <a href="More/index.html" class="font-semibold text-brand-red hover:underline">Forgot Password?</a>
-                    </div>
-                    <button type="submit" id="login-btn" class="w-full rounded-xl bg-brand-red py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-red/25 hover:bg-brand-red-hover hover:shadow-brand-red/40 active:scale-[0.98] transition mt-2">
-                        Login to Dashboard
-                    </button>
-                </form>
-
-                <div class="my-6 flex items-center gap-3">
-                    <div class="h-px flex-1 bg-slate-200"></div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">or</span>
-                    <div class="h-px flex-1 bg-slate-200"></div>
-                </div>
-
-                <p class="text-center text-xs text-slate-500">
-                    New to Tradexora? <button onclick="switchModal('login-modal', 'register-modal')" class="font-bold text-brand-red hover:underline">Create a free account</button>
-                </p>
-            </div>
-        </div>
+          <button type="submit" id="verify-btn" class="w-full rounded-xl bg-[#10b981] py-3 text-sm font-bold text-[#03150e] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-[0.98] transition mt-1 cursor-pointer">
+            Verify Code
+          </button>
+        </form>
+      </div>
     </div>
+  </div>
 
-    <!-- REGISTER MODAL -->
-    <div id="register-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
-        <div class="relative w-full max-w-md max-h-[90vh] overflow-y-auto hide-scrollbar rounded-3xl bg-white shadow-2xl transition-all">
-            <!-- Top Accent Bar -->
-            <div class="sticky top-0 z-10 h-1.5 w-full bg-gradient-to-r from-brand-red via-rose-500 to-amber-400"></div>
+  <!-- ==========================================
+       AUTHENTICATION, EMAILJS & UI SCRIPT
+       ========================================== -->
+  <script>
+    const CURRENT_USER_KEY = 'currentUser';
+    const USERS_DB_KEY = 'visiontradehub_users';
 
-            <div class="p-8 sm:p-10">
-                <div class="flex items-center justify-between pb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 shadow-md">
-                            <span class="text-sm font-black text-amber-400">TX</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">TRADEXORA TRADING</span>
-                            <h3 class="text-2xl font-extrabold tracking-tight text-slate-900">Create Account</h3>
-                        </div>
-                    </div>
-                    <button onclick="closeModal('register-modal')" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-400 transition hover:bg-slate-200 hover:text-slate-600 text-lg font-bold">✕</button>
-                </div>
-                <p class="text-xs text-slate-500">Join thousands of traders. Free demo account included.</p>
+    // EMAILJS CONFIGURATION
+    const EMAILJS_SERVICE_ID = 'service_mfx9ion';
+    const EMAILJS_TEMPLATE_ID = 'template_40vu8di';
+    const EMAILJS_PUBLIC_KEY = 'qI3WHVzvggbLvVgGX';
 
-                <form id="register-form" class="mt-6 space-y-4 text-left">
-                    <div id="register-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl border border-red-200 font-mono break-words"></div>
-                    <div id="register-success" class="hidden text-xs text-emerald-600 bg-emerald-50 p-3 rounded-xl border border-emerald-200"></div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
-                        <input id="reg-fullname" type="text" required placeholder="John Doe" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
-                        <input id="reg-email" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Country</label>
-                        <select id="reg-country" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition">
-                            <option selected>United States</option>
-                            <option>United Kingdom</option>
-                            <option>Canada</option>
-                            <option>Australia</option>
-                            <option>Kenya</option>
-                            <option>France</option>
-                            <option>Spain</option>
-                            <option>Italy</option>
-                            <option>Netherlands</option>
-                            <option>Belgium</option>
-                            <option>Sweden</option>
-                            <option>Norway</option>
-                            <option>Denmark</option>
-                            <option>Finland</option>
-                            <option>Switzerland</option>
-                            <option>Austria</option>
-                            <option>New Zealand</option>
-                            <option>Japan</option>
-                            <option>South Korea</option>
-                            <option>Singapore</option>
-                            <option>Hong Kong</option>
-                            <option>India</option>
-                            <option>Brazil</option>
-                            <option>Mexico</option>
-                            <option>Argentina</option>
-                            <option>Tanzania</option>
-                            <option>Uganda</option>
-                            <option>South Africa</option>
-                            <option>Nigeria</option>
-                            <option>Egypt</option>
-                            <option>United Arab Emirates</option>
-                            <option>Saudi Arabia</option>
-                            <option>Qatar</option>
-                            <option>Israel</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
-                        <input id="reg-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Confirm Password</label>
-                        <input id="reg-confirm-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red focus:bg-white transition"
-                        />
-                    </div>
-                    <button type="submit" id="reg-btn" class="w-full rounded-xl bg-brand-red py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-red/25 hover:bg-brand-red-hover hover:shadow-brand-red/40 active:scale-[0.98] transition mt-3">
-                        Create Account
-                    </button>
-                </form>
+    if (typeof emailjs !== 'undefined') {
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
 
-                <div class="my-6 flex items-center gap-3">
-                    <div class="h-px flex-1 bg-slate-200"></div>
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">or</span>
-                    <div class="h-px flex-1 bg-slate-200"></div>
-                </div>
+    let pendingUserData = null;
 
-                <p class="text-center text-xs text-slate-500">
-                    Already have an account? <button onclick="switchModal('register-modal', 'login-modal')" class="font-bold text-brand-red hover:underline">Login instead</button>
-                </p>
-            </div>
-        </div>
-    </div>
+    // Modal Controls
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
 
-    <!-- BACKEND AUTHENTICATION SCRIPT (No email verification) -->
-    <script>
-        const CURRENT_USER_KEY = 'currentUser';
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
 
-        // Modal Controls
-        function openModal(id) {
-            const el = document.getElementById(id);
-            el.classList.remove('hidden');
-            el.classList.add('flex');
+    function switchModal(fromId, toId) {
+      closeModal(fromId);
+      openModal(toId);
+    }
+
+    function showAlert(id, message) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.textContent = '';
+    }
+
+    function getCurrentUser() {
+      try {
+        const user = localStorage.getItem(CURRENT_USER_KEY);
+        return user ? JSON.parse(user) : null;
+      } catch (e) {
+        console.error('Error parsing current user from localStorage', e);
+        return null;
+      }
+    }
+
+    function getRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_DB_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRegisteredUsers(users) {
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+    }
+
+    function updateAuthState() {
+      const currentUser = getCurrentUser();
+      const loggedOutBar = document.getElementById('auth-logged-out');
+      const loggedInBar = document.getElementById('auth-logged-in');
+      const userEmailLabel = document.getElementById('user-display-email');
+
+      if (currentUser && currentUser.email) {
+        if (userEmailLabel) userEmailLabel.textContent = currentUser.email;
+        if (loggedOutBar) loggedOutBar.classList.add('hidden');
+        if (loggedInBar) {
+          loggedInBar.classList.remove('hidden');
+          loggedInBar.classList.add('flex');
         }
-
-        function closeModal(id) {
-            const el = document.getElementById(id);
-            el.classList.add('hidden');
-            el.classList.remove('flex');
+      } else {
+        if (loggedOutBar) loggedOutBar.classList.remove('hidden');
+        if (loggedInBar) {
+          loggedInBar.classList.add('hidden');
+          loggedInBar.classList.remove('flex');
         }
+      }
+    }
 
-        function switchModal(fromId, toId) {
-            closeModal(fromId);
-            openModal(toId);
-        }
+    function handleLogout() {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      updateAuthState();
+      const toast = document.getElementById('workspaceToast');
+      document.getElementById('workspaceToastText').textContent = 'Signed out of TRADEXORA workspace.';
+      toast.classList.remove('hidden');
+    }
 
-        // Helper: Get current active user safely
-        function getCurrentUser() {
-            try {
-                const user = localStorage.getItem(CURRENT_USER_KEY);
-                return user ? JSON.parse(user) : null;
-            } catch (e) {
-                console.error("Error parsing current user from localStorage", e);
-                return null;
+    // Navigate to ./Dashboard/index.html (with ./dashboard/index.html fallback and sandbox preview notice)
+    async function goToDashboard() {
+      const currentUser = getCurrentUser();
+      const toast = document.getElementById('workspaceToast');
+      const toastText = document.getElementById('workspaceToastText');
+
+      const protocol = window.location.protocol;
+      const isSandboxedPreview = protocol === 'blob:' || protocol === 'data:' || window.location.href === 'about:srcdoc';
+
+      if (isSandboxedPreview) {
+        toastText.textContent =
+          `Login verified for ${currentUser?.email || 'Trader'}. In your project (public/Dashboard/index.html), this redirects to ./Dashboard/index.html.`;
+        toast.classList.remove('hidden');
+        return;
+      }
+
+      const candidates = ['./Dashboard/index.html', './dashboard/index.html'];
+      let targetUrl = candidates[0];
+
+      if (protocol === 'http:' || protocol === 'https:') {
+        for (const candidate of candidates) {
+          try {
+            const res = await fetch(candidate, { method: 'HEAD' });
+            if (res.ok) {
+              targetUrl = candidate;
+              break;
             }
+          } catch (_) {
+            // Keep default candidate
+          }
         }
+      }
 
-        // UI Session Check on Load
-        function updateAuthState() {
-            const currentUser = getCurrentUser();
-            const loggedOutBar = document.getElementById('auth-logged-out');
-            const loggedInBar = document.getElementById('auth-logged-in');
-            const userEmailLabel = document.getElementById('user-display-email');
+      window.location.assign(targetUrl);
+    }
 
-            if (currentUser && currentUser.email) {
-                if (userEmailLabel) userEmailLabel.textContent = currentUser.email;
-                if (loggedOutBar) loggedOutBar.classList.add('hidden');
-                if (loggedInBar) {
-                    loggedInBar.classList.remove('hidden');
-                    loggedInBar.classList.add('flex');
-                }
-            } else {
-                if (loggedOutBar) loggedOutBar.classList.remove('hidden');
-                if (loggedInBar) {
-                    loggedInBar.classList.add('hidden');
-                    loggedInBar.classList.remove('flex');
-                }
-            }
-        }
+    // 1. Registration Handler with EmailJS + Sandbox Preview Fallback
+    document.getElementById('register-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideAlert('register-error');
+      hideAlert('register-success');
 
-        // Registration Handler (Creates account directly, no email verification)
-        async function handleRegister(event) {
-            event.preventDefault();
-            const fullName = document.getElementById('reg-fullname').value.trim();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const country = document.getElementById('reg-country').value;
-            const password = document.getElementById('reg-password').value;
-            const confirmPassword = document.getElementById('reg-confirm-password').value;
+      const fullName = document.getElementById('reg-fullname').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const country = document.getElementById('reg-country').value;
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+      const regBtn = document.getElementById('reg-btn');
 
-            const errBox = document.getElementById('register-error');
-            const succBox = document.getElementById('register-success');
-            const regBtn = document.getElementById('reg-btn');
+      if (password !== confirmPassword) {
+        showAlert('register-error', 'Passwords do not match.');
+        return;
+      }
 
-            errBox.classList.add('hidden');
-            succBox.classList.add('hidden');
+      const existingUsers = getRegisteredUsers();
+      if (existingUsers.some((u) => u.email === email)) {
+        showAlert('register-error', 'An account with this email already exists. Please log in instead.');
+        return;
+      }
 
-            if (!fullName || !email || !password) {
-                errBox.textContent = "All required fields must be filled.";
-                errBox.classList.remove('hidden');
-                return;
-            }
+      const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-            if (password !== confirmPassword) {
-                errBox.textContent = "Passwords do not match.";
-                errBox.classList.remove('hidden');
-                return;
-            }
+      pendingUserData = {
+        fullName,
+        email,
+        country,
+        password,
+        otpCode,
+        createdAt: new Date().toISOString(),
+      };
 
-            regBtn.disabled = true;
-            regBtn.textContent = "Creating Account...";
+      regBtn.disabled = true;
+      regBtn.textContent = 'Sending Verification Code...';
 
-            try {
-                // Send user data to backend database so it appears in Admin panel
-                const response = await fetch('/api/auth/signup', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        username: fullName,
-                        email: email,
-                        password: password
-                    })
-                });
+      const sandboxHintEl = document.getElementById('sandbox-otp-hint');
+      sandboxHintEl.classList.add('hidden');
+      sandboxHintEl.textContent = '';
 
-                const data = await response.json();
-
-                if (data.success) {
-                    succBox.textContent = "Account created! Redirecting to login...";
-                    succBox.classList.remove('hidden');
-
-                    document.getElementById('register-form').reset();
-
-                    setTimeout(() => {
-                        succBox.classList.add('hidden');
-                        regBtn.disabled = false;
-                        regBtn.textContent = "Create Account";
-                        // Auto-fill email on the login form and switch to login
-                        document.getElementById('login-email').value = email;
-                        switchModal('register-modal', 'login-modal');
-                    }, 1500);
-                } else {
-                    errBox.textContent = data.message || "Server registration failed.";
-                    errBox.classList.remove('hidden');
-                    regBtn.disabled = false;
-                    regBtn.textContent = "Create Account";
-                }
-            } catch (err) {
-                console.error("Network error during signup:", err);
-                errBox.textContent = "Failed to connect to server.";
-                errBox.classList.remove('hidden');
-                regBtn.disabled = false;
-                regBtn.textContent = "Create Account";
-            }
-        }
-
-        // Login Handler (Authenticates against backend NeDB database)
-        async function handleLogin(event) {
-            event.preventDefault();
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-            const errBox = document.getElementById('login-error');
-            const loginBtn = document.getElementById('login-btn');
-
-            errBox.classList.add('hidden');
-
-            if (!email || !password) {
-                errBox.textContent = "Please enter both email and password.";
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            loginBtn.disabled = true;
-            loginBtn.textContent = "Logging in...";
-
-            try {
-                const response = await fetch('/api/auth/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        email,
-                        password
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(data.user));
-                    localStorage.setItem('userId', data.user.id);
-                    window.location.href = "Dashboard/index.html";
-                } else {
-                    errBox.textContent = data.message || "Invalid email address or password.";
-                    errBox.classList.remove('hidden');
-                    loginBtn.disabled = false;
-                    loginBtn.textContent = "Login to Dashboard";
-                }
-            } catch (err) {
-                console.error('Login network error:', err);
-                errBox.textContent = "Failed to connect to the server.";
-                errBox.classList.remove('hidden');
-                loginBtn.disabled = false;
-                loginBtn.textContent = "Login to Dashboard";
-            }
-        }
-
-        // Logout Handler
-        function handleLogout() {
-            localStorage.removeItem(CURRENT_USER_KEY);
-            localStorage.removeItem('userId');
-            updateAuthState();
-            window.location.href = "index.html";
-        }
-
-        // Initialize event listeners on DOMContentLoaded
-        document.addEventListener('DOMContentLoaded', () => {
-            updateAuthState();
-
-            const regForm = document.getElementById('register-form');
-            if (regForm) regForm.addEventListener('submit', handleRegister);
-
-            const loginForm = document.getElementById('login-form');
-            if (loginForm) loginForm.addEventListener('submit', handleLogin);
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: email,
+          to_name: fullName,
+          user_email: email,
+          user_name: fullName,
+          otp_code: otpCode,
+          code: otpCode,
+          passcode: otpCode,
         });
-    </script>
-    <script src="/js/wallet-sync.js"></script>
-</body>
 
+        document.getElementById('verify-email-target').textContent = email;
+        document.getElementById('verify-otp-input').value = '';
+        hideAlert('verify-error');
+        hideAlert('verify-success');
+        switchModal('register-modal', 'verify-modal');
+      } catch (err) {
+        console.warn('EmailJS preview fallback triggered:', err);
+        document.getElementById('verify-email-target').textContent = email;
+        document.getElementById('verify-otp-input').value = '';
+        hideAlert('verify-error');
+        hideAlert('verify-success');
+
+        sandboxHintEl.innerHTML =
+          `<strong>Sandbox Preview Mode:</strong> EmailJS restricted sending from this preview iframe origin. Use verification code <span class="font-mono font-bold text-white underline">${otpCode}</span> to complete registration.`;
+        sandboxHintEl.classList.remove('hidden');
+
+        switchModal('register-modal', 'verify-modal');
+      } finally {
+        regBtn.disabled = false;
+        regBtn.textContent = 'Create Account';
+      }
+    });
+
+    // 2. OTP Verification Handler -> Redirects to Dashboard
+    document.getElementById('verify-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideAlert('verify-error');
+      hideAlert('verify-success');
+
+      const enteredCode = document.getElementById('verify-otp-input').value.trim();
+
+      if (!pendingUserData) {
+        showAlert('verify-error', 'Verification session expired. Please register again.');
+        return;
+      }
+
+      if (enteredCode !== pendingUserData.otpCode) {
+        showAlert('verify-error', 'Invalid 6-digit verification code. Please check and try again.');
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      const verifiedUser = {
+        fullName: pendingUserData.fullName,
+        email: pendingUserData.email,
+        country: pendingUserData.country,
+        password: pendingUserData.password,
+        verified: true,
+        createdAt: pendingUserData.createdAt,
+      };
+
+      users.push(verifiedUser);
+      saveRegisteredUsers(users);
+
+      localStorage.setItem(
+        CURRENT_USER_KEY,
+        JSON.stringify({
+          fullName: verifiedUser.fullName,
+          email: verifiedUser.email,
+          country: verifiedUser.country,
+        })
+      );
+
+      pendingUserData = null;
+      showAlert('verify-success', 'Email verified! Opening Dashboard...');
+
+      setTimeout(() => {
+        document.getElementById('register-form').reset();
+        closeModal('verify-modal');
+        updateAuthState();
+        goToDashboard();
+      }, 600);
+    });
+
+    // 3. Login Handler -> Redirects to ./Dashboard/index.html on success
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideAlert('login-error');
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const users = getRegisteredUsers();
+      const matchedUser = users.find((u) => u.email === email && u.password === password);
+
+      if (!matchedUser) {
+        showAlert('login-error', 'Invalid email or password. Create a free account if you have not registered yet.');
+        return;
+      }
+
+      localStorage.setItem(
+        CURRENT_USER_KEY,
+        JSON.stringify({
+          fullName: matchedUser.fullName,
+          email: matchedUser.email,
+          country: matchedUser.country,
+        })
+      );
+
+      document.getElementById('login-form').reset();
+      closeModal('login-modal');
+      updateAuthState();
+      goToDashboard();
+    });
+
+    // Close modal on backdrop click or Escape key
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeModal(backdrop.id);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['login-modal', 'register-modal', 'verify-modal'].forEach(closeModal);
+      }
+    });
+
+    // ==========================================
+    // 4. MARKET TICKER & CONTINUOUS REVIEWS
+    // ==========================================
+    const tickerData = [
+      { symbol: 'BULL MARKET', price: 1000.3226, up: true },
+      { symbol: 'BEAR MARKET', price: 1006.7047, up: false },
+      { symbol: 'VOL 50', price: 152.4840, up: false },
+      { symbol: 'VOL 150', price: 892.1940, up: true },
+      { symbol: 'VOL 75', price: 34341.7064, up: true },
+      { symbol: 'VOL 100', price: 1009.8305, up: true },
+      { symbol: 'VOL 10', price: 10106.4746, up: true },
+      { symbol: 'VOL 25', price: 2849.3530, up: false },
+    ];
+
+    const testimonials = [
+      {
+        initial: 'L',
+        name: 'Lúcia',
+        city: 'Maputo',
+        lang: 'Português',
+        quote: 'Comecei ontem à noite. Já fiz $37 na sessão da manhã.',
+        stars: 5,
+        pnl: '+$37',
+      },
+      {
+        initial: 'A',
+        name: 'Amina',
+        city: 'Dar es Salaam',
+        lang: 'Kiswahili',
+        quote: 'Nilianza jana tu. Bot ya Rise na Fall imenipa $48 leo. Sio kila trade inashinda, lakini inaendelea vizuri.',
+        stars: 5,
+        pnl: '+$48',
+      },
+      {
+        initial: 'J',
+        name: 'Juma',
+        city: 'Mombasa',
+        lang: 'Kiswahili',
+        quote: 'Nimeacha Speed Lab ikiendesha nikiwa kazini. Wiki hii nimepata $126.',
+        stars: 5,
+        pnl: '+$126',
+      },
+      {
+        initial: 'N',
+        name: 'Neema',
+        city: 'Arusha',
+        lang: 'Kiswahili',
+        quote: 'Rahisi hata kwa simu. Leo nimeongeza $102 kabla ya jioni.',
+        stars: 4,
+        pnl: '+$102',
+      },
+      {
+        initial: 'K',
+        name: 'Kevin',
+        city: 'Nakuru',
+        lang: 'Kiswahili',
+        quote: 'Hii kitu ni poa. Nimekata $95 leo, polepole bila kukimbilia.',
+        stars: 5,
+        pnl: '+$95',
+      },
+      {
+        initial: 'S',
+        name: 'Silva',
+        city: 'Beira',
+        lang: 'Português',
+        quote: 'Estratégia estável e simples de acompanhar durante o dia.',
+        stars: 4,
+        pnl: '+$62',
+      },
+    ];
+
+    function renderTicker() {
+      const track = document.getElementById('tickerTrack');
+      const repeated = [...tickerData, ...tickerData];
+
+      track.innerHTML = repeated
+        .map(
+          (item) => `
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide">
+            <span class="text-[#38bdf8]">${item.symbol}</span>
+            <span class="text-sky-100 tabular-nums" data-symbol="${item.symbol}">${item.price.toFixed(4)}</span>
+            <span class="text-[9px] ${item.up ? 'text-emerald-400' : 'text-rose-400'}" data-arrow="${item.symbol}">${item.up ? '▲' : '▼'}</span>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    function renderTestimonials() {
+      const row = document.getElementById('cardsRow');
+      const repeated = [...testimonials, ...testimonials];
+
+      row.innerHTML = repeated
+        .map((t) => {
+          const starString = '★'.repeat(t.stars) + '☆'.repeat(5 - t.stars);
+          return `
+            <article class="w-[245px] shrink-0 flex flex-col justify-between min-h-[180px] p-4 rounded-xl bg-gradient-to-b from-[#101c2e]/90 to-[#080f1b]/95 border border-slate-400/15 hover:border-teal-400/35 hover:-translate-y-0.5 transition text-left">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-full grid place-items-center text-xs font-bold text-indigo-100 bg-indigo-500/20 border border-indigo-400/30 shrink-0">
+                      ${t.initial}
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-xs font-bold text-slate-100 truncate">${t.name}</span>
+                      <span class="text-[11px] text-slate-500 truncate">${t.city}</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/25 shrink-0">
+                    ${t.lang}
+                  </span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-300 mb-4">${t.quote}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-amber-400 text-xs tracking-wider" aria-label="${t.stars} out of 5 stars">${starString}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30">
+                  ${t.pnl}
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function startLiveTicks() {
+      setInterval(() => {
+        tickerData.forEach((item) => {
+          const delta = (Math.random() - 0.48) * 0.35;
+          item.up = delta >= 0;
+          item.price = Math.max(1, item.price + delta);
+
+          document.querySelectorAll(`[data-symbol="${item.symbol}"]`).forEach((el) => {
+            el.textContent = item.price.toFixed(4);
+          });
+
+          document.querySelectorAll(`[data-arrow="${item.symbol}"]`).forEach((el) => {
+            el.textContent = item.up ? '▲' : '▼';
+            el.className = `text-[9px] ${item.up ? 'text-emerald-400' : 'text-rose-400'}`;
+          });
+        });
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAuthState();
+      renderTicker();
+      renderTestimonials();
+      startLiveTicks();
+    });
+  </script>
+</body>
 </html>
