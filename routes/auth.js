@@ -1,10 +1,101 @@
 // routes/auth.js
 const express = require('express');
+const crypto = require('crypto');
 const router = express.Router();
 const User = require('../models/User');
 const { chatDb } = require('../models/db');
 
-// User Registration Route
+/* ---------- Password hashing (Node crypto, no extra deps) ---------- */
+// New passwords stored as "salt:hash" (scrypt). Existing plaintext
+// users are still accepted at login, then left as-is until they change password.
+function hashPassword(password) {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(String(password), salt, 64).toString('hex');
+    return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, stored) {
+    if (typeof stored !== 'string' || !stored.includes(':')) {
+        // Legacy plaintext password
+        return String(password) === String(stored);
+    }
+    const [salt, hash] = stored.split(':');
+    try {
+        const test = crypto.scryptSync(String(password), salt, 64);
+        return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), test);
+    } catch {
+        return false;
+    }
+}
+
+/* ---------- Shared user shape for API responses ---------- */
+function publicUser(user) {
+    return {
+        _id: user._id,
+        id: user._id,
+        username: user.username || user.fullName || '',
+        fullName: user.fullName || user.username || '',
+        email: user.email,
+        country: user.country || '',
+        role: user.role || 'user',
+        wallet: user.wallet || { realBalance: 0, demoBalance: 10000 }
+    };
+}
+
+// ==========================================
+// REGISTRATION
+// ==========================================
+
+// POST /api/auth/register  — used by the landing page
+// Body: { fullName, email, country, password }
+router.post('/register', (req, res) => {
+    const fullName = (req.body.fullName || '').trim();
+    const email = (req.body.email || '').trim().toLowerCase();
+    const country = (req.body.country || '').trim();
+    const password = req.body.password;
+
+    if (!fullName || !email || !password) {
+        return res.status(400).json({ success: false, message: 'Full name, email and password are required.' });
+    }
+    if (String(password).length < 8) {
+        return res.status(400).json({ success: false, message: 'Password must be at least 8 characters long.' });
+    }
+
+    User.findOne({ email: email }, (err, existingUser) => {
+        if (existingUser) {
+            return res.status(409).json({ success: false, message: 'An account with this email already exists.' });
+        }
+
+        const newUser = {
+            username: fullName,
+            fullName: fullName,
+            email: email,
+            country: country,
+            password: hashPassword(password),
+            role: 'user',
+            kycStatus: 'PENDING',
+            wallet: {
+                realBalance: 0.00,
+                demoBalance: 10000.00
+            },
+            createdAt: new Date()
+        };
+
+        User.insert(newUser, (insertErr, doc) => {
+            if (insertErr) {
+                return res.status(500).json({ success: false, message: 'Registration failed. Please try again.' });
+            }
+            res.status(201).json({
+                success: true,
+                message: 'Account created successfully!',
+                user: publicUser(doc)
+            });
+        });
+    });
+});
+
+// POST /api/auth/signup — legacy route kept for backwards compatibility
+// Body: { username, email, password }
 router.post('/signup', (req, res) => {
     const { username, email, password } = req.body;
 
@@ -19,8 +110,10 @@ router.post('/signup', (req, res) => {
 
         const newUser = {
             username: username.trim(),
-            email: email.trim(),
-            password: password,
+            fullName: username.trim(),
+            email: email.trim().toLowerCase(),
+            country: '',
+            password: hashPassword(password),
             role: 'user',
             kycStatus: 'PENDING',
             wallet: {
@@ -30,23 +123,29 @@ router.post('/signup', (req, res) => {
             createdAt: new Date()
         };
 
-        User.insert(newUser, (err, doc) => {
-            if (err) {
-                return res.status(500).json({ success: false, error: err.message });
+        User.insert(newUser, (insertErr, doc) => {
+            if (insertErr) {
+                return res.status(500).json({ success: false, error: insertErr.message });
             }
-
             res.status(201).json({
                 success: true,
                 message: 'Account created successfully!',
+                user: publicUser(doc),
                 userId: doc._id
             });
         });
     });
 });
 
-// User Login Route
+// ==========================================
+// LOGIN
+// ==========================================
+
+// POST /api/auth/login
+// Body: { email, password }
 router.post('/login', (req, res) => {
-    const { email, password } = req.body;
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = req.body.password;
 
     if (!email || !password) {
         return res.status(400).json({ success: false, message: 'Please provide email and password.' });
@@ -57,25 +156,23 @@ router.post('/login', (req, res) => {
             return res.status(401).json({ success: false, message: 'Invalid email or password.' });
         }
 
-        if (user.password !== password) {
+        if (!verifyPassword(password, user.password)) {
             return res.status(401).json({ success: false, message: 'Invalid email or password.' });
         }
 
         res.json({
             success: true,
             message: 'Login successful',
-            user: {
-                id: user._id,
-                username: user.username,
-                email: user.email,
-                role: user.role,
-                wallet: user.wallet || { realBalance: 0, demoBalance: 10000 }
-            }
+            user: publicUser(user)
         });
     });
 });
 
-// Get User Profile & Wallet Details by ID
+// ==========================================
+// USER PROFILE & WALLET
+// ==========================================
+
+// GET /api/auth/profile/:id
 router.get('/profile/:id', (req, res) => {
     const userId = req.params.id;
 
@@ -83,21 +180,11 @@ router.get('/profile/:id', (req, res) => {
         if (err || !user) {
             return res.status(404).json({ success: false, message: 'User not found.' });
         }
-
-        res.json({
-            success: true,
-            user: {
-                id: user._id,
-                username: user.username,
-                email: user.email,
-                role: user.role,
-                wallet: user.wallet || { realBalance: 0, demoBalance: 10000 }
-            }
-        });
+        res.json({ success: true, user: publicUser(user) });
     });
 });
 
-// Update user wallet balance from trading profits/losses
+// POST /api/auth/wallet/update — trading profits/losses
 router.post('/wallet/update', (req, res) => {
     const { userId, accountType, profitAmount } = req.body;
     const amount = parseFloat(profitAmount);
@@ -123,8 +210,8 @@ router.post('/wallet/update', (req, res) => {
 
         const updatedWallet = { realBalance, demoBalance };
 
-        User.update({ _id: userId }, { $set: { wallet: updatedWallet } }, {}, (err, numUpdated) => {
-            if (err || numUpdated === 0) {
+        User.update({ _id: userId }, { $set: { wallet: updatedWallet } }, {}, (updateErr, numUpdated) => {
+            if (updateErr || numUpdated === 0) {
                 return res.status(500).json({ success: false, message: 'Failed to update database balance.' });
             }
             res.json({ success: true, wallet: updatedWallet });
@@ -132,7 +219,9 @@ router.post('/wallet/update', (req, res) => {
     });
 });
 
-// M-Pesa STK Push Callback / Webhook Route
+// ==========================================
+// M-PESA STK PUSH CALLBACK / WEBHOOK
+// ==========================================
 router.post('/mpesa/callback', (req, res) => {
     const body = req.body;
 
@@ -162,9 +251,8 @@ router.post('/mpesa/callback', (req, res) => {
                 }
 
                 const currentWallet = user.wallet || { realBalance: 0, demoBalance: 10000 };
-                const newRealBalance = Number(currentWallet.realBalance || 0) + amountPaid;
                 const updatedWallet = {
-                    realBalance: newRealBalance,
+                    realBalance: Number(currentWallet.realBalance || 0) + amountPaid,
                     demoBalance: Number(currentWallet.demoBalance !== undefined ? currentWallet.demoBalance : 10000)
                 };
 
@@ -190,7 +278,7 @@ router.post('/mpesa/callback', (req, res) => {
 // USER SUPPORT CHAT ROUTES
 // ==========================================
 
-// Get messages for a specific user thread
+// GET /api/auth/chat/:userId
 router.get('/chat/:userId', (req, res) => {
     const { userId } = req.params;
     chatDb.find({ userId: userId }).sort({ timestamp: 1 }).exec((err, messages) => {
@@ -199,7 +287,7 @@ router.get('/chat/:userId', (req, res) => {
     });
 });
 
-// Send a message (User or Admin)
+// POST /api/auth/chat/send
 router.post('/chat/send', (req, res) => {
     const { userId, sender, message } = req.body;
 
