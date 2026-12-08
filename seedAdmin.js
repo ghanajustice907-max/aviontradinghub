@@ -10,8 +10,8 @@ User.findOne({ email: 'admin@tradexora.com' }, (err, existingAdmin) => {
 
     const newAdmin = {
         username: 'SuperAdmin',
-        email: 'admin@tradexora.com',
-        password: 'securepassword123',
+        email: 'support@axiontradehub.com',
+        password: 'Frank@20302030',
         role: 'admin',
         wallet: { realBalance: 5000.00, demoBalance: 50000.00 },
         createdAt: new Date()

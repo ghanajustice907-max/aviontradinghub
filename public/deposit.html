@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRADEXORA Trading - Wallet</title>
+    <title>AXIONTRADEHUB Trading - Wallet</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -79,14 +79,14 @@
 
             <!-- Left Header: Back Button OR Logo & Deposit Funds -->
             <div class="flex items-center space-x-3">
-                <button id="topPageBackBtn" onclick="openView('menu')" class="hidden flex items-center space-x-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">
+                <button id="topPageBackBtn" onclick="openView('menu')" class="hidden items-center space-x-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors">
                     <i class="fa-solid fa-arrow-left text-xs"></i>
                     <span>Back</span>
                 </button>
 
                 <a href="../TradesChart/index.html" class="flex items-center space-x-2" id="headerLogoBtn">
                     <div class="w-9 h-9 rounded-full bg-black text-amber-400 flex items-center justify-center font-bold text-xs border border-amber-500/30 shadow-sm">
-                        <span class="tracking-tighter">TRADEXORA</span>
+                        <span class="tracking-tighter">AXIONTRADEHUB</span>
                     </div>
                 </a>
 
@@ -177,7 +177,7 @@
         </div>
 
         <!-- SUCCESS MODAL OVERLAY -->
-        <div id="successOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="successOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4">
             <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
                 <div class="w-20 h-20 mx-auto bg-emerald-100 rounded-full flex items-center justify-center">
                     <svg class="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -358,6 +358,16 @@
                 </div>
 
                 <div class="space-y-2">
+                    <!-- CREDIT CARD -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="card" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Credit Card</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </div>
+                    </label>
                     <!-- M-PESA -->
                     <label class="flex items-center justify-between p-3.5 border border-blue-500 bg-blue-50/10 rounded-2xl cursor-pointer hover:bg-blue-50/20 transition-all">
                         <div class="flex items-center space-x-3">
@@ -380,14 +390,102 @@
                         </div>
                     </label>
 
-                    <!-- CREDIT CARD -->
+                    <!-- MTN MOMO -->
                     <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
                         <div class="flex items-center space-x-3">
-                            <input type="radio" name="payment_method" value="card" class="text-blue-600 focus:ring-blue-500">
-                            <span class="text-xs font-bold text-gray-900">Credit Card</span>
+                            <input type="radio" name="payment_method" value="mtn_momo" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">MTN MoMo</span>
                         </div>
-                        <div class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px]">
-                            <i class="fa-regular fa-credit-card"></i>
+                        <div class="w-6 h-6 rounded-full bg-[#FFCC00] text-black flex items-center justify-center font-extrabold text-[10px]">
+                            M
+                        </div>
+                    </label>
+
+                    <!-- OPAY -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="opay" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">OPay</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#1DCF5F] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            O
+                        </div>
+                    </label>
+
+                    <!-- WAVE -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="wave" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Wave</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#00B9F1] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            W
+                        </div>
+                    </label>
+
+                    <!-- AIRTM -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="airtm" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Airtm</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#0072CE] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            A
+                        </div>
+                    </label>
+
+                    <!-- GCASH -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="gcash" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">GCash</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#007DFE] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            G
+                        </div>
+                    </label>
+
+                    <!-- SKRILL -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="skrill" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Skrill</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#8B1D94] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            S
+                        </div>
+                    </label>
+
+                    <!-- AIRTEL MONEY -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="airtel" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Airtel Money</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#ED1C24] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            A
+                        </div>
+                    </label>
+
+                    <!-- ORANGE MONEY -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="orange_money" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">Orange Money</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#FF7900] text-white flex items-center justify-center font-extrabold text-[10px]">
+                            O
+                        </div>
+                    </label>
+
+                    <!-- FNB BANK TRANSFER -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="fnb" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">FNB Bank Transfer</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#00549e] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-solid fa-building-columns"></i>
                         </div>
                     </label>
 
@@ -421,6 +519,28 @@
                         </div>
                         <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-[10px]">
                             <i class="fa-brands fa-bitcoin"></i>
+                        </div>
+                    </label>
+
+                    <!-- AXIONTRADEHUB AGENT DEPOSIT -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="agentdeposit" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">AXIONTRADEHUB AGENT DEPOSIT</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#229ED9] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                    </label>
+
+                    <!-- AXIONTRADEHUB AGENT WITHDRAWAL -->
+                    <label class="flex items-center justify-between p-3.5 border border-gray-200/80 rounded-2xl cursor-pointer hover:bg-gray-50 transition-all">
+                        <div class="flex items-center space-x-3">
+                            <input type="radio" name="payment_method" value="agentwithdrawal" class="text-blue-600 focus:ring-blue-500">
+                            <span class="text-xs font-bold text-gray-900">AXIONTRADEHUB AGENT WITHDRAWAL</span>
+                        </div>
+                        <div class="w-6 h-6 rounded-full bg-[#229ED9] text-white flex items-center justify-center font-bold text-[10px]">
+                            <i class="fa-brands fa-telegram"></i>
                         </div>
                     </label>
                 </div>
@@ -468,12 +588,18 @@
 
                 <!-- AMOUNT GRID -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <button onclick="selectAmount(10)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$10</button>
-                    <button onclick="selectAmount(20)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$20</button>
-                    <button onclick="selectAmount(50)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$50</button>
-                    <button onclick="selectAmount(100)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$100</button>
-                    <button onclick="selectAmount(500)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$500</button>
-                    <button onclick="selectAmount(1000)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$1,000</button>
+                    <button onclick="selectAmount(10, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$10</button>
+                    <button onclick="selectAmount(20, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$20</button>
+                    <button onclick="selectAmount(50, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$50</button>
+                    <button onclick="selectAmount(100, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$100</button>
+                    <button onclick="selectAmount(500, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$500</button>
+                    <button onclick="selectAmount(1000, this)" class="amount-btn py-3.5 rounded-xl border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 text-sm font-extrabold text-gray-800 transition-all">$1,000</button>
+                </div>
+
+                <!-- CUSTOM AMOUNT INPUT -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-bold text-gray-700">Or enter a custom amount (USD)</label>
+                    <input id="customAmountInput" type="number" min="10" step="1" placeholder="e.g. 250" onchange="applyCustomAmount()" onkeydown="if (event.key === 'Enter') { event.preventDefault(); applyCustomAmount(); }" class="w-full px-4 py-3 border-2 border-gray-200 focus:border-blue-500 rounded-2xl text-sm font-bold text-gray-900 outline-none transition-colors">
                 </div>
 
                 <!-- SELECTED AMOUNT SUMMARY -->
@@ -483,8 +609,8 @@
                         <span class="text-sm font-extrabold text-gray-900" id="amountUsdLabel">$0.00</span>
                     </div>
                     <div class="flex justify-between items-center" id="kesRow">
-                        <span class="text-xs text-gray-500 font-medium">Amount (KES)</span>
-                        <span class="text-sm font-extrabold text-emerald-600" id="amountKesLabel">KES 0.00</span>
+                        <span class="text-xs text-gray-500 font-medium">Amount (ZAR)</span>
+                        <span class="text-sm font-extrabold text-emerald-600" id="amountKesLabel">ZAR 0.00</span>
                     </div>
                     <div class="text-[10px] text-gray-400" id="rateNote">Rate: 1 USD = 129.00 KES (M-Pesa)</div>
                 </div>
@@ -511,37 +637,39 @@
         </div>
 
         <!-- VIEW 4: AI ASSISTANT -->
-        <div id="view-ai-assistant" class="view-panel hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 space-y-4">
-                <h3 class="text-xs font-bold text-gray-800 flex items-center"><i class="fa-solid fa-brain text-red-500 mr-2"></i> Chat and analysis</h3>
-                <div class="space-y-3">
-                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
-                        <div class="text-[10px] font-bold text-gray-400 uppercase">TRADER</div>
-                        <p class="text-xs text-gray-700 mt-1">Analyze EURUSD and explain the current short-term structure.</p>
-                    </div>
-                    <div class="p-3 bg-red-50/50 rounded-xl border border-red-100">
-                        <div class="text-[10px] font-bold text-red-600 uppercase">TRADEXORA AI</div>
-                        <p class="text-xs text-gray-800 mt-1">EURUSD keeps a constructive intraday bias above 1.0820 with steady higher lows and better momentum through London support.</p>
+        <div id="view-ai-assistant" class="view-panel hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <h3 class="text-xs font-bold text-gray-800 flex items-center"><i class="fa-solid fa-brain text-red-500 mr-2"></i> Chat and analysis</h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                            <div class="text-[10px] font-bold text-gray-400 uppercase">TRADER</div>
+                            <p class="text-xs text-gray-700 mt-1">Analyze EURUSD and explain the current short-term structure.</p>
+                        </div>
+                        <div class="p-3 bg-red-50/50 rounded-xl border border-red-100">
+                            <div class="text-[10px] font-bold text-red-600 uppercase">AXIONTRADEHUB AI</div>
+                            <p class="text-xs text-gray-800 mt-1">EURUSD keeps a constructive intraday bias above 1.0820 with steady higher lows and better momentum through London support.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="space-y-4">
-                <h3 class="text-xs font-bold text-gray-800 flex items-center"><i class="fa-solid fa-bolt text-red-500 mr-2"></i> AI signals</h3>
-                <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
-                    <div class="text-xs font-bold text-gray-900">EURUSD · Buy Bias</div>
-                    <div class="text-[10px] text-gray-400">Confidence 72%</div>
-                    <p class="text-[11px] text-gray-600">Higher lows remain intact above intraday VWAP.</p>
-                </div>
-                <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
-                    <div class="text-xs font-bold text-gray-900">XAUUSD · Momentum Long</div>
-                    <div class="text-[10px] text-gray-400">Confidence 68%</div>
-                    <p class="text-[11px] text-gray-600">Breakout continuation remains valid above 2378.</p>
-                </div>
-                <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
-                    <div class="text-xs font-bold text-gray-900">BTCUSD · Neutral</div>
-                    <div class="text-[10px] text-gray-400">Confidence 54%</div>
-                    <p class="text-[11px] text-gray-600">Range conditions persist until 64.8k breaks decisively.</p>
+                <div class="space-y-4">
+                    <h3 class="text-xs font-bold text-gray-800 flex items-center"><i class="fa-solid fa-bolt text-red-500 mr-2"></i> AI signals</h3>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
+                        <div class="text-xs font-bold text-gray-900">EURUSD · Buy Bias</div>
+                        <div class="text-[10px] text-gray-400">Confidence 72%</div>
+                        <p class="text-[11px] text-gray-600">Higher lows remain intact above intraday VWAP.</p>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
+                        <div class="text-xs font-bold text-gray-900">XAUUSD · Momentum Long</div>
+                        <div class="text-[10px] text-gray-400">Confidence 68%</div>
+                        <p class="text-[11px] text-gray-600">Breakout continuation remains valid above 2378.</p>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
+                        <div class="text-xs font-bold text-gray-900">BTCUSD · Neutral</div>
+                        <div class="text-[10px] text-gray-400">Confidence 54%</div>
+                        <p class="text-[11px] text-gray-600">Range conditions persist until 64.8k breaks decisively.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -674,7 +802,7 @@
                 <div class="p-4 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
                     <i class="fa-regular fa-envelope text-lg text-gray-700"></i>
                     <div class="text-xs font-bold text-gray-900">Email Support</div>
-                    <p class="text-[10px] text-gray-500">support@qoratrading.com</p>
+                    <p class="text-[10px] text-gray-500">support@axiontradehub.com</p>
                 </div>
             </div>
 
@@ -687,7 +815,7 @@
                     </div>
                     <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
                         <div class="text-xs font-bold text-gray-800">What markets can I trade?</div>
-                        <p class="text-xs text-gray-500">Tradexora offers access to forex, cryptocurrencies, stocks, commodities, and indices.</p>
+                        <p class="text-xs text-gray-500">Axiontradinghub offers access to forex, cryptocurrencies, stocks, commodities, and indices.</p>
                     </div>
                     <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1">
                         <div class="text-xs font-bold text-gray-800">How do Demo and Live accounts differ?</div>
@@ -733,7 +861,7 @@
     </nav>
 
     <!-- M-PESA PHONE NUMBER MODAL -->
-    <div id="mpesaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="mpesaModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeMpesaModal()"></div>
 
         <div class="relative bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 space-y-5">
@@ -773,7 +901,7 @@
                 <p class="text-[10px] text-gray-400 flex items-center">
                     <i class="fa-solid fa-circle-info mr-1"></i> Accepts 01... and 07... numbers. An STK push will be sent to this number.
                 </p>
-                <p id="phoneError" class="hidden text-[10px] font-bold text-red-500 flex items-center">
+                <p id="phoneError" class="hidden text-[10px] font-bold text-red-500 items-center">
                     <i class="fa-solid fa-circle-exclamation mr-1"></i> Invalid number. Must start with 01 or 07 and be 10 digits.
                 </p>
             </div>
@@ -792,7 +920,7 @@
     </div>
 
     <!-- INSUFFICIENT BALANCE MODAL -->
-    <div id="insufficientModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="insufficientModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeInsufficientModal()"></div>
         <div class="relative bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
             <div class="w-16 h-16 mx-auto bg-red-50 border border-red-200 rounded-full flex items-center justify-center">
@@ -814,7 +942,7 @@
     </div>
 
     <!-- Processing overlay -->
-    <div id="processingOverlay" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="processingOverlay" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-xs w-full text-center space-y-4">
             <div class="w-14 h-14 mx-auto rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center">
                 <i class="fa-solid fa-spinner fa-spin text-emerald-600 text-xl"></i>
@@ -846,7 +974,124 @@
         const TX_TRADES_KEY = 'tradexora_trades';
         const TX_KEY = 'qoraTransactions';
 
-        /* ============ SHARED TX ACCOUNT LAYER (same key as chart & menu pages) ============ */
+        // AGENT REDIRECT TARGET
+        const AGENT_REDIRECT_URL = 'https://t.me/axion_trades';
+
+        /* ---------------------------------------------------------------
+           PAYMENT PAGE ROUTES
+           Each method lists candidate paths, tried in order, so a wrong
+           folder layout no longer silently fails. Edit/trim these lists
+           to match the real folders on your server.
+        --------------------------------------------------------------- */
+        const PAYMENT_PAGES = {
+            card: [
+                '../credit/index.html',
+                '../../credit/index.html',
+                '/credit/index.html',
+                '/payment/credit/index.html'
+            ],
+            ecocash: [
+                '../ecocash/index.html',
+                '../../ecocash/index.html',
+                '/ecocash/index.html',
+                '/payment/ecocash/index.html'
+            ],
+            fnb: [
+                '../fnb/index.html',
+                '../../fnb/index.html',
+                '/fnb/index.html',
+                '/payment/fnb/index.html'
+            ]
+        };
+
+        // Methods that navigate away to a dedicated page on "Continue"
+        const DIRECT_PAGE_METHODS = ['card', 'ecocash'];
+
+        /* ---------------------------------------------------------------
+           METHODS THAT HAND OFF TO THE TELEGRAM AGENT (axion_trades)
+        --------------------------------------------------------------- */
+        const TELEGRAM_METHODS = [
+            'mtn_momo',
+            'opay',
+            'wave',
+            'airtm',
+            'gcash',
+            'skrill',
+            'airtel',
+            'orange_money',
+            'agentdeposit',
+            'agentwithdrawal'
+        ];
+
+        function isTelegramMethod(method) {
+            return TELEGRAM_METHODS.indexOf(method) !== -1;
+        }
+
+        function redirectToAgent() {
+            window.location.href = AGENT_REDIRECT_URL;
+        }
+
+        /* ============ OVERLAY SHOW / HIDE ============ */
+
+        function showEl(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.style.display = 'flex';
+        }
+
+        function hideEl(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.style.display = 'none';
+        }
+
+        /* ============ PAYMENT PAGE NAVIGATION (robust) ============ */
+
+        async function goToPaymentPage(method, amount) {
+            const candidates = PAYMENT_PAGES[method];
+            if (!candidates || !candidates.length) {
+                showToast('No payment page configured for this method');
+                return false;
+            }
+
+            const safeAmount = Number(amount) || 0;
+            const query = safeAmount > 0 ? '?amount=' + encodeURIComponent(safeAmount.toFixed(2)) : '';
+
+            try {
+                localStorage.setItem('selectedPaymentMethod', method);
+                if (safeAmount > 0) localStorage.setItem('selectedPaymentAmount', String(safeAmount));
+            } catch (e) { /* storage may be blocked */ }
+
+            // file:// pages cannot be probed with fetch — go straight to first candidate
+            if (location.protocol === 'file:') {
+                window.location.href = candidates[0] + query;
+                return true;
+            }
+
+            for (const path of candidates) {
+                try {
+                    const res = await fetch(path, {
+                        method: 'HEAD',
+                        cache: 'no-store'
+                    });
+                    if (res.ok) {
+                        window.location.href = path + query;
+                        return true;
+                    }
+                } catch (e) {
+                    // try the next candidate
+                }
+            }
+
+            // Nothing resolved — still navigate so the failure is visible, and warn the user
+            showToast('Payment page not found. Check the folder path.');
+            window.location.href = candidates[0] + query;
+            return false;
+        }
+
+        /* ============ SHARED TX ACCOUNT LAYER ============ */
 
         let accountState = {
             activeType: 'Demo',
@@ -943,18 +1188,15 @@
                         demoBalance: 10000
                     };
 
-                    // Update localStorage currentUser copy
                     const currentUser = getCurrentUser() || {};
                     currentUser.wallet = wallet;
                     localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
 
-                    // Sync into the shared tradexora_account structure (chart page source of truth)
                     const acc = txReadAccount();
                     acc.balances.Real = Number(wallet.realBalance || 0);
                     acc.balances.Demo = Number(wallet.demoBalance || 10000);
                     txWriteAccount(acc);
 
-                    // Refresh local mirror + UI
                     syncAccountStateFromTx();
                     updateAccountDisplays();
                 }
@@ -963,46 +1205,103 @@
             }
         }
 
-        // Run on load and poll every 4 seconds so admin-panel changes reflect live
         loadUserDashboard();
         setInterval(loadUserDashboard, 4000);
 
         /* ============ ADDRESSES & RATES ============ */
 
+        const AGENT_LINE = 'AGENT: https://t.me/axion_trades';
+
         const WALLET_ADDRESSES = {
-            mpesa: {
-                label: 'M-PESA',
-                payTo: 'M-PESA STK Push — a payment prompt will be sent to your phone',
-                address: 'PAYBILL: 522533 · Acc: NOONESPAYMENT'
-            },
-            ecocash: {
-                label: 'EcoCash',
-                payTo: 'EcoCash merchant — send the exact USD amount to the EcoCash merchant number',
-                address: 'MERCHANT: 0778xxxxxx · ACC: TRADEXORA'
-            },
             card: {
                 label: 'Credit Card (Visa/Mastercard)',
                 payTo: 'Secure card checkout — pay via the secure card gateway',
                 address: 'CARD GATEWAY: You will be redirected to complete the payment'
             },
+            mpesa: {
+                label: 'M-PESA',
+                payTo: 'M-PESA STK Push — a payment prompt will be sent to your phone',
+                address: 'PAYBILL: 522533 · Acc: AXIONTRADEHUBT'
+            },
+            ecocash: {
+                label: 'EcoCash',
+                payTo: 'EcoCash merchant — send the exact USD amount to the EcoCash merchant number',
+                address: 'MERCHANT: 0778xxxxxx · ACC: AXIONTRADEHUB'
+            },
+            mtn_momo: {
+                label: 'MTN MoMo',
+                payTo: 'MTN Mobile Money — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            opay: {
+                label: 'OPay',
+                payTo: 'OPay — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            wave: {
+                label: 'Wave',
+                payTo: 'Wave — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            airtm: {
+                label: 'Airtm',
+                payTo: 'Airtm — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            gcash: {
+                label: 'GCash',
+                payTo: 'GCash — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            skrill: {
+                label: 'Skrill',
+                payTo: 'Skrill — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            airtel: {
+                label: 'Airtel Money',
+                payTo: 'Airtel Money — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            orange_money: {
+                label: 'Orange Money',
+                payTo: 'Orange Money — you will be redirected to our agent on Telegram to complete your deposit',
+                address: AGENT_LINE
+            },
+            fnb: {
+                label: 'FNB Bank Transfer',
+                payTo: 'FNB (First National Bank) — make an EFT / instant transfer to the account below and use your account ID as the reference',
+                address: 'BANK: FNB South Africa\nACC NAME: AXIONTRADEHUB (PTY) LTD\nACC NO: 62XXXXXXXXX\nBRANCH CODE: 250655\nSWIFT: FIRNZAJJ\nREFERENCE: Use your account ID (e.g. LIV982104)'
+            },
             usdt: {
                 label: 'USDT (TRC20)',
                 payTo: 'USDT TRC20 address — send the exact USD amount in USDT',
-                address: 'TCW2y97hG2YBzdioBFHtSmdymg61Hi6Tek'
+                address: 'TDLYakMFLHg4Yz3va8a257RkYXMy6W3kH7TDLYakMFLHg4Yz3va8a257RkYXMy6W3kH7'
             },
             ethereum: {
                 label: 'Ethereum (ERC20)',
                 payTo: 'Ethereum (ERC20) address — send ETH covering the USD amount + gas',
-                address: '0x455a03454F829e968858e5022aA54576E7dA30dC'
+                address: '0x88e079DD13bE010D34D207c6572F681f665ccc4D'
             },
             btc: {
                 label: 'Bitcoin (BTC Network)',
                 payTo: 'Bitcoin address — send BTC covering the USD amount + network fee',
-                address: 'bc1q3ceew699ry0let4gtjr3hynnqpzhxe2cr77lgz'
+                address: 'bc1q80qhvn6yla0vaxl54czx7dan8zv8dkj224ydg7'
+            },
+            agentdeposit: {
+                label: 'AXIONTRADEHUB AGENT DEPOSIT',
+                payTo: 'AXIONTRADEHUB AGENT DEPOSIT — you will be redirected to our agent on Telegram to complete your deposit',
+                address: 'AGENT: https://t.me/axion_trades'
+            },
+            agentwithdrawal: {
+                label: 'AXIONTRADEHUB AGENT WITHDRAWAL',
+                payTo: 'AXIONTRADEHUB AGENT WITHDRAWAL — you will be redirected to our agent on Telegram to complete your withdrawal',
+                address: 'AGENT: https://t.me/axion_trades'
             }
         };
 
         const USD_TO_KES = 129.00;
+        const USD_TO_ZAR = 18.50; // FNB rate (update to your live rate)
 
         /* ============ UI FORMATTING / DISPLAY SYNC ============ */
 
@@ -1029,13 +1328,11 @@
             if (ddDemo) ddDemo.textContent = formatUsd(accountState.demoBalance);
             if (ddLive) ddLive.textContent = formatUsd(accountState.liveBalance);
 
-            // Wallet view sync
             const wl = document.getElementById('walletLiveBalance');
             const wd = document.getElementById('walletDemoBalance');
             if (wl) wl.textContent = formatUsd(accountState.liveBalance);
             if (wd) wd.textContent = formatUsd(accountState.demoBalance);
 
-            // Portfolio sync
             const pb = document.getElementById('portfolioBalance');
             const pe = document.getElementById('portfolioEquity');
             if (pb) pb.textContent = formatted;
@@ -1092,12 +1389,16 @@
                 catLabel.innerText = 'MENU';
                 titleLabel.innerText = userName;
                 backBtn.classList.add('hidden');
+                backBtn.style.display = 'none';
                 logoBtn.classList.remove('hidden');
+                logoBtn.style.display = 'flex';
             } else {
                 catLabel.innerText = viewName.toUpperCase().replace('-', ' ');
                 titleLabel.innerText = viewName.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
                 backBtn.classList.remove('hidden');
+                backBtn.style.display = 'flex';
                 logoBtn.classList.add('hidden');
+                logoBtn.style.display = 'none';
             }
 
             window.scrollTo({
@@ -1125,12 +1426,18 @@
         /* ============ WITHDRAW LOGIC ============ */
 
         function handleWithdrawClick() {
-            // Re-read the freshest state so we always check the latest real balance
             const acc = txReadAccount();
             const realBalance = Number(acc.balances.Real) || 0;
 
+            // TELEGRAM AGENT METHODS: redirect straight to the agent Telegram
+            if (isTelegramMethod(selectedMethod)) {
+                redirectToAgent();
+                return;
+            }
+
             if (realBalance > 10) {
-                window.location.href = '../withdrawal/index.html';
+                // Pass the selected method so the withdrawal page can pre-select FNB if chosen
+                window.location.href = '../withdrawal/index.html?method=' + encodeURIComponent(selectedMethod);
             } else {
                 openInsufficientModal(realBalance);
             }
@@ -1139,16 +1446,16 @@
         function openInsufficientModal(balance) {
             const label = document.getElementById('insufficientBalanceLabel');
             if (label) label.innerText = formatUsd(balance);
-            document.getElementById('insufficientModal').classList.remove('hidden');
+            showEl('insufficientModal');
         }
 
         function closeInsufficientModal() {
-            document.getElementById('insufficientModal').classList.add('hidden');
+            hideEl('insufficientModal');
         }
 
         /* ============ DEPOSIT FLOW ============ */
 
-        function proceedToAmount() {
+        async function proceedToAmount() {
             const paymentInput = document.querySelector('input[name="payment_method"]:checked');
             selectedMethod = (paymentInput && paymentInput.value) || 'mpesa';
 
@@ -1157,9 +1464,24 @@
                 return;
             }
 
+            // TELEGRAM AGENT METHODS: redirect straight to the agent Telegram
+            if (isTelegramMethod(selectedMethod)) {
+                redirectToAgent();
+                return;
+            }
+
+            // DIRECT PAGE METHODS (Credit Card / EcoCash): go to their own deposit page.
+            // No amount selected yet, so navigate WITHOUT an amount query string and
+            // let the destination page collect it.
+            if (DIRECT_PAGE_METHODS.indexOf(selectedMethod) !== -1) {
+                await goToPaymentPage(selectedMethod, null);
+                return;
+            }
+
             selectedUsdAmount = 0;
+            document.getElementById('customAmountInput').value = '';
             document.getElementById('amountUsdLabel').innerText = '$0.00';
-            document.getElementById('amountKesLabel').innerText = 'KES 0.00';
+            document.getElementById('amountKesLabel').innerText = 'ZAR 0.00';
             document.getElementById('paymentDetailsBox').innerText = 'Select an amount above to see payment details.';
             document.getElementById('copyDetailsBtn').classList.add('hidden');
             document.querySelectorAll('.amount-btn').forEach(btn => {
@@ -1171,10 +1493,17 @@
 
             const kesRow = document.getElementById('kesRow');
             const rateNote = document.getElementById('rateNote');
+
             if (selectedMethod === 'mpesa') {
                 kesRow.classList.remove('hidden');
                 rateNote.classList.remove('hidden');
+                document.querySelector('#kesRow span').innerText = 'Amount (KES)';
                 rateNote.innerText = `Rate: 1 USD = ${USD_TO_KES.toFixed(2)} KES (M-Pesa)`;
+            } else if (selectedMethod === 'fnb') {
+                kesRow.classList.remove('hidden');
+                rateNote.classList.remove('hidden');
+                document.querySelector('#kesRow span').innerText = 'Amount (ZAR)';
+                rateNote.innerText = `Rate: 1 USD = ${USD_TO_ZAR.toFixed(2)} ZAR (FNB)`;
             } else {
                 kesRow.classList.add('hidden');
                 rateNote.classList.add('hidden');
@@ -1183,13 +1512,13 @@
             openView('amount');
         }
 
-        function selectAmount(usd) {
+        function selectAmount(usd, btn) {
             selectedUsdAmount = usd;
 
-            document.querySelectorAll('.amount-btn').forEach(btn => {
-                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
             });
-            event.currentTarget.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            if (btn) btn.classList.add('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
 
             document.getElementById('amountUsdLabel').innerText = `$${usd.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
 
@@ -1202,6 +1531,50 @@
                 document.getElementById('copyDetailsBtn').classList.remove('hidden');
 
                 setTimeout(() => openMpesaModal(), 350);
+            } else if (selectedMethod === 'fnb') {
+                const zar = usd * USD_TO_ZAR;
+                document.getElementById('amountKesLabel').innerText = `ZAR ${zar.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText =
+                    `${conf.payTo}\n${conf.address}\nAmount: ZAR ${zar.toFixed(2)} ($${usd.toFixed(2)})`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAddress: ${conf.address}\nAmount: $${usd.toFixed(2)} in ${conf.label}`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            }
+        }
+
+        // Custom amount input support (works for FNB and all other methods)
+        function applyCustomAmount() {
+            const val = parseFloat(document.getElementById('customAmountInput').value);
+            if (!val || val < 10) {
+                showToast('Enter a minimum custom amount of $10');
+                return;
+            }
+            selectAmountValue(val);
+        }
+
+        function selectAmountValue(usd) {
+            selectedUsdAmount = usd;
+
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+            });
+
+            document.getElementById('amountUsdLabel').innerText = `$${usd.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+
+            const conf = WALLET_ADDRESSES[selectedMethod];
+
+            if (selectedMethod === 'mpesa') {
+                const kes = usd * USD_TO_KES;
+                document.getElementById('amountKesLabel').innerText = `KES ${kes.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAmount: KES ${kes.toFixed(2)}`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
+            } else if (selectedMethod === 'fnb') {
+                const zar = usd * USD_TO_ZAR;
+                document.getElementById('amountKesLabel').innerText = `ZAR ${zar.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                document.getElementById('paymentDetailsBox').innerText =
+                    `${conf.payTo}\n${conf.address}\nAmount: ZAR ${zar.toFixed(2)} ($${usd.toFixed(2)})`;
+                document.getElementById('copyDetailsBtn').classList.remove('hidden');
             } else {
                 document.getElementById('paymentDetailsBox').innerText = `${conf.payTo}\nAddress: ${conf.address}\nAmount: $${usd.toFixed(2)} in ${conf.label}`;
                 document.getElementById('copyDetailsBtn').classList.remove('hidden');
@@ -1217,21 +1590,29 @@
             });
         }
 
-        /* ============ M-PESA MODAL FLOW ============ */
+        /* ============ M-PESA MODAL / PAYMENT DISPATCH FLOW ============ */
 
-        function openMpesaModal() {
+        async function openMpesaModal() {
+            // Allow custom amount typed into the input if no preset button chosen
+            const customVal = parseFloat(document.getElementById('customAmountInput').value);
+            if (selectedUsdAmount <= 0 && customVal >= 10) {
+                selectAmountValue(customVal);
+            }
+
             if (selectedUsdAmount <= 0) {
                 showToast('Please select an amount first');
                 return;
             }
 
-            // REDIRECT MODE: EcoCash and Credit Card go to their own deposit pages
-            if (selectedMethod === 'ecocash') {
-                window.location.href = '../ecocash/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
+            // TELEGRAM AGENT METHODS: redirect to the agent Telegram on Pay Now (safety net)
+            if (isTelegramMethod(selectedMethod)) {
+                redirectToAgent();
                 return;
             }
-            if (selectedMethod === 'card') {
-                window.location.href = '../credit/index.html?amount=' + encodeURIComponent(selectedUsdAmount);
+
+            // REDIRECT MODE: EcoCash, Credit Card and FNB go to their own deposit pages
+            if (DIRECT_PAGE_METHODS.indexOf(selectedMethod) !== -1 || selectedMethod === 'fnb') {
+                await goToPaymentPage(selectedMethod, selectedUsdAmount);
                 return;
             }
 
@@ -1271,11 +1652,11 @@
             document.getElementById('payNowBtn').disabled = false;
             document.getElementById('payNowLabel').innerText = 'Pay Deposit Now';
 
-            document.getElementById('mpesaModal').classList.remove('hidden');
+            showEl('mpesaModal');
         }
 
         function closeMpesaModal() {
-            document.getElementById('mpesaModal').classList.add('hidden');
+            hideEl('mpesaModal');
         }
 
         function formatPhoneInput(input) {
@@ -1288,8 +1669,10 @@
             const err = document.getElementById('phoneError');
             if (digits.length === 10 && !/^0(1|7)\d{8}$/.test(digits)) {
                 err.classList.remove('hidden');
+                err.style.display = 'flex';
             } else if (digits.length === 10) {
                 err.classList.add('hidden');
+                err.style.display = 'none';
             }
         }
 
@@ -1297,7 +1680,9 @@
             const digits = document.getElementById('mpesaPhoneInput').value.replace(/\D/g, '');
 
             if (!/^0(1|7)\d{8}$/.test(digits)) {
-                document.getElementById('phoneError').classList.remove('hidden');
+                const err = document.getElementById('phoneError');
+                err.classList.remove('hidden');
+                err.style.display = 'flex';
                 showToast('Enter a valid number: 01XXXXXXXX or 07XXXXXXXX');
                 return;
             }
@@ -1323,7 +1708,7 @@
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        userId: currentUserId,
+                        user_id: currentUserId,
                         phone_number: phone,
                         amount: kesAmount
                     })
@@ -1360,7 +1745,7 @@
                 document.getElementById('processingMsg').innerText =
                     `An M-PESA prompt for KES ${kesAmount.toLocaleString()} has been sent to ${digits}. Enter your PIN to complete the payment.`;
                 document.getElementById('processingRef').innerText = `Ref: ${pendingReference}`;
-                document.getElementById('processingOverlay').classList.remove('hidden');
+                showEl('processingOverlay');
 
                 pollPaymentStatus(pendingReference, 0);
 
@@ -1380,7 +1765,7 @@
 
         function pollPaymentStatus(reference, attempt) {
             if (attempt > 24) {
-                document.getElementById('processingOverlay').classList.add('hidden');
+                hideEl('processingOverlay');
                 showToast('Payment timed out. Check transaction history.');
                 return;
             }
@@ -1390,17 +1775,16 @@
                     const data = await resp.json();
 
                     if (data.success && data.data.status === 'SUCCESS') {
-                        document.getElementById('processingOverlay').classList.add('hidden');
+                        hideEl('processingOverlay');
                         updateTxnStatus(reference, 'SUCCESS');
 
                         showSuccessOverlay(`Successfully credited $${selectedUsdAmount.toFixed(2)} to your real balance.`);
 
-                        // Immediately re-pull server balances (admin panel / payment webhook already credited)
                         await loadUserDashboard();
                         return;
                     }
                     if (data.success && data.data.status === 'FAILED') {
-                        document.getElementById('processingOverlay').classList.add('hidden');
+                        hideEl('processingOverlay');
                         updateTxnStatus(reference, 'FAILED');
                         showToast('Payment failed or was cancelled');
                         return;
@@ -1417,13 +1801,11 @@
                 const msgEl = document.getElementById('successDetailsMsg');
                 if (msgEl) msgEl.innerText = message;
             }
-            const overlay = document.getElementById('successOverlay');
-            if (overlay) overlay.classList.remove('hidden');
+            showEl('successOverlay');
         }
 
         function closeSuccessOverlay() {
-            const overlay = document.getElementById('successOverlay');
-            if (overlay) overlay.classList.add('hidden');
+            hideEl('successOverlay');
             loadUserDashboard();
             openView('wallet');
         }
@@ -1463,7 +1845,7 @@
                     'PENDING': 'text-amber-500'
                 };
                 return `
-            <div class="p-4 bg-white border border-gray-200/80 rounded-2xl flex items-center justify-between shadow-xs">
+            <div class="p-4 bg-white border border-gray-200/80 rounded-2xl flex items-center justify-between shadow-sm">
                 <div>
                     <div class="text-xs font-bold text-gray-900">${t.method}${t.phone ? ' · ' + t.phone : ''}</div>
                     <div class="text-[10px] text-gray-400">${t.date}${t.reference ? ' · ' + t.reference.slice(0, 12) : ''}</div>
@@ -1493,7 +1875,7 @@
         function selectAccount(type, id) {
             accountState.activeType = type;
             accountState.activeId = id;
-            pushAccountStateToTx(); // chart page now uses the same active account
+            pushAccountStateToTx();
             updateAccountDisplays();
             toggleAccountDropdown();
             const balance = type === 'Demo' ? accountState.demoBalance : accountState.liveBalance;
@@ -1543,7 +1925,7 @@
         /* ============ INITIALIZATION ============ */
 
         window.addEventListener('DOMContentLoaded', () => {
-            syncAccountStateFromTx(); // load from shared TX state, not a stale local copy
+            syncAccountStateFromTx();
             updateAccountDisplays();
             applyUserData();
             openView('wallet');

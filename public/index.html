@@ -17,9 +17,16 @@
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
-          animation: { 'ticker-scroll': 'tickerScroll 36s linear infinite' },
+          animation: {
+            'ticker-scroll': 'tickerScroll 36s linear infinite',
+            'reviews-scroll': 'reviewsScrollLeft 34s linear infinite'
+          },
           keyframes: {
             tickerScroll: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            reviewsScrollLeft: {
               '0%': { transform: 'translateX(0)' },
               '100%': { transform: 'translateX(-50%)' }
             }
@@ -37,7 +44,15 @@
         radial-gradient(ellipse 60% 35% at 50% 45%, rgba(15, 118, 110, .11), transparent 70%);
     }
 
-    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-track:hover,
+    .reviews-track:hover {
+      animation-play-state: paused;
+    }
+
+    .reviews-viewport {
+      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar {
@@ -52,9 +67,8 @@
   <!-- Header -->
   <header class="sticky top-0 z-30 flex items-center justify-between gap-4 px-4 sm:px-6 py-3 bg-[#070d18]/95 backdrop-blur-md border-b border-slate-400/15">
     <a href="#" class="flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-lg grid place-items-center font-bold text-xs text-white bg-gradient-to-br from-indigo-500 via-purple-600 to-violet-700 border border-indigo-400/30">
-        AH
-      </span>
+      <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+        class="w-9 h-9 rounded-lg object-cover border border-indigo-400/30" />
       <span class="flex flex-col leading-tight">
         <strong class="text-sm font-bold tracking-tight text-slate-100">AXIONTRADEHUB</strong>
         <small class="text-[11px] text-slate-400">Powered by AXIONTRADEHUB AI</small>
@@ -144,6 +158,22 @@
       </button>
     </div>
 
+    <!-- Testimonials Section ("From the floor") -->
+    <section class="mt-14 w-full max-w-7xl mx-auto text-left">
+      <div class="flex flex-wrap items-center gap-2 px-1 pb-3.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" aria-hidden="true"></span>
+        <h2 class="text-sm font-bold text-slate-100">From the floor</h2>
+        <p class="text-xs text-slate-500">Traders, in their own words. Results vary.</p>
+      </div>
+
+      <!-- Continuous Infinite Leftward-Scrolling Reviews Marquee -->
+      <div class="reviews-viewport overflow-hidden py-1">
+        <div id="cardsRow" class="reviews-track flex w-max gap-3.5 animate-reviews-scroll">
+          <!-- Populated dynamically via JS with duplicated items for seamless looping -->
+        </div>
+      </div>
+    </section>
+
     <section class="mt-14 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
       <article class="rounded-xl border border-slate-400/15 bg-slate-900/50 p-5">
         <h2 class="text-sm font-bold text-white">Account access</h2>
@@ -170,9 +200,13 @@
       <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-400 to-indigo-500"></div>
       <div class="p-7 sm:p-8">
         <div class="flex items-center justify-between pb-3">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">AXIONTRADEHUB</p>
-            <h2 class="text-xl font-extrabold text-white">Welcome back</h2>
+          <div class="flex items-center gap-3">
+            <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+              class="h-10 w-10 rounded-xl object-cover border border-indigo-400/30 shadow-md" />
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">AXIONTRADEHUB</p>
+              <h2 class="text-xl font-extrabold text-white">Welcome back</h2>
+            </div>
           </div>
           <button type="button" onclick="closeModal('login-modal')" class="h-8 w-8 rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 hover:text-white" aria-label="Close login">×</button>
         </div>
@@ -215,9 +249,13 @@
       <div class="sticky top-0 z-10 h-1.5 w-full bg-gradient-to-r from-emerald-500 via-sky-400 to-indigo-500"></div>
       <div class="p-7 sm:p-8">
         <div class="flex items-center justify-between pb-3">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">AXIONTRADEHUB</p>
-            <h2 class="text-xl font-extrabold text-white">Create account</h2>
+          <div class="flex items-center gap-3">
+            <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+              class="h-10 w-10 rounded-xl object-cover border border-indigo-400/30 shadow-md" />
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">AXIONTRADEHUB</p>
+              <h2 class="text-xl font-extrabold text-white">Create account</h2>
+            </div>
           </div>
           <button type="button" onclick="closeModal('register-modal')" class="h-8 w-8 rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 hover:text-white" aria-label="Close registration">×</button>
         </div>
@@ -239,25 +277,206 @@
               class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
           </div>
 
-          <div>
-            <label for="reg-country" class="mb-1 block text-xs font-semibold text-slate-300">Country</label>
-            <select id="reg-country" class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
-              <option>Kenya</option>
-              <option>Tanzania</option>
-              <option>Uganda</option>
-              <option>Mozambique</option>
-              <option>South Africa</option>
-              <option>Nigeria</option>
-              <option>United States</option>
-              <option>United Kingdom</option>
-              <option>Canada</option>
-              <option>Australia</option>
-              <option>India</option>
-              <option>Brazil</option>
-              <option>United Arab Emirates</option>
-              <option>Other</option>
-            </select>
-          </div>
+         <div>
+  <label for="reg-country" class="mb-1 block text-xs font-semibold text-slate-300">Country</label>
+  <select id="reg-country" class="w-full rounded-xl border border-slate-400/20 bg-[#060b14] px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+    <option value="Afghanistan">Afghanistan</option>
+    <option value="Albania">Albania</option>
+    <option value="Algeria">Algeria</option>
+    <option value="Andorra">Andorra</option>
+    <option value="Angola">Angola</option>
+    <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+    <option value="Argentina">Argentina</option>
+    <option value="Armenia">Armenia</option>
+    <option value="Australia">Australia</option>
+    <option value="Austria">Austria</option>
+    <option value="Azerbaijan">Azerbaijan</option>
+    <option value="Bahamas">Bahamas</option>
+    <option value="Bahrain">Bahrain</option>
+    <option value="Bangladesh">Bangladesh</option>
+    <option value="Barbados">Barbados</option>
+    <option value="Belarus">Belarus</option>
+    <option value="Belgium">Belgium</option>
+    <option value="Belize">Belize</option>
+    <option value="Benin">Benin</option>
+    <option value="Bhutan">Bhutan</option>
+    <option value="Bolivia">Bolivia</option>
+    <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+    <option value="Botswana">Botswana</option>
+    <option value="Brazil">Brazil</option>
+    <option value="Brunei">Brunei</option>
+    <option value="Bulgaria">Bulgaria</option>
+    <option value="Burkina Faso">Burkina Faso</option>
+    <option value="Burundi">Burundi</option>
+    <option value="Cabo Verde">Cabo Verde</option>
+    <option value="Cambodia">Cambodia</option>
+    <option value="Cameroon">Cameroon</option>
+    <option value="Canada">Canada</option>
+    <option value="Central African Republic">Central African Republic</option>
+    <option value="Chad">Chad</option>
+    <option value="Chile">Chile</option>
+    <option value="China">China</option>
+    <option value="Colombia">Colombia</option>
+    <option value="Comoros">Comoros</option>
+    <option value="Congo (Republic of the Congo)">Congo (Republic of the Congo)</option>
+    <option value="Costa Rica">Costa Rica</option>
+    <option value="Croatia">Croatia</option>
+    <option value="Cuba">Cuba</option>
+    <option value="Cyprus">Cyprus</option>
+    <option value="Czechia">Czechia</option>
+    <option value="Democratic Republic of the Congo">Democratic Republic of the Congo</option>
+    <option value="Denmark">Denmark</option>
+    <option value="Djibouti">Djibouti</option>
+    <option value="Dominica">Dominica</option>
+    <option value="Dominican Republic">Dominican Republic</option>
+    <option value="Ecuador">Ecuador</option>
+    <option value="Egypt">Egypt</option>
+    <option value="El Salvador">El Salvador</option>
+    <option value="Equatorial Guinea">Equatorial Guinea</option>
+    <option value="Eritrea">Eritrea</option>
+    <option value="Estonia">Estonia</option>
+    <option value="Eswatini">Eswatini</option>
+    <option value="Ethiopia">Ethiopia</option>
+    <option value="Fiji">Fiji</option>
+    <option value="Finland">Finland</option>
+    <option value="France">France</option>
+    <option value="Gabon">Gabon</option>
+    <option value="Gambia">Gambia</option>
+    <option value="Georgia">Georgia</option>
+    <option value="Germany">Germany</option>
+    <option value="Ghana">Ghana</option>
+    <option value="Greece">Greece</option>
+    <option value="Grenada">Grenada</option>
+    <option value="Guatemala">Guatemala</option>
+    <option value="Guinea">Guinea</option>
+    <option value="Guinea-Bissau">Guinea-Bissau</option>
+    <option value="Guyana">Guyana</option>
+    <option value="Haiti">Haiti</option>
+    <option value="Honduras">Honduras</option>
+    <option value="Hungary">Hungary</option>
+    <option value="Iceland">Iceland</option>
+    <option value="India">India</option>
+    <option value="Indonesia">Indonesia</option>
+    <option value="Iran">Iran</option>
+    <option value="Iraq">Iraq</option>
+    <option value="Ireland">Ireland</option>
+    <option value="Israel">Israel</option>
+    <option value="Italy">Italy</option>
+    <option value="Jamaica">Jamaica</option>
+    <option value="Japan">Japan</option>
+    <option value="Jordan">Jordan</option>
+    <option value="Kazakhstan">Kazakhstan</option>
+    <option value="Kenya">Kenya</option>
+    <option value="Kiribati">Kiribati</option>
+    <option value="Kuwait">Kuwait</option>
+    <option value="Kyrgyzstan">Kyrgyzstan</option>
+    <option value="Laos">Laos</option>
+    <option value="Latvia">Latvia</option>
+    <option value="Lebanon">Lebanon</option>
+    <option value="Lesotho">Lesotho</option>
+    <option value="Liberia">Liberia</option>
+    <option value="Libya">Libya</option>
+    <option value="Liechtenstein">Liechtenstein</option>
+    <option value="Lithuania">Lithuania</option>
+    <option value="Luxembourg">Luxembourg</option>
+    <option value="Madagascar">Madagascar</option>
+    <option value="Malawi">Malawi</option>
+    <option value="Malaysia">Malaysia</option>
+    <option value="Maldives">Maldives</option>
+    <option value="Mali">Mali</option>
+    <option value="Malta">Malta</option>
+    <option value="Marshall Islands">Marshall Islands</option>
+    <option value="Mauritania">Mauritania</option>
+    <option value="Mauritius">Mauritius</option>
+    <option value="Mexico">Mexico</option>
+    <option value="Micronesia">Micronesia</option>
+    <option value="Moldova">Moldova</option>
+    <option value="Monaco">Monaco</option>
+    <option value="Mongolia">Mongolia</option>
+    <option value="Montenegro">Montenegro</option>
+    <option value="Morocco">Morocco</option>
+    <option value="Mozambique">Mozambique</option>
+    <option value="Myanmar">Myanmar</option>
+    <option value="Namibia">Namibia</option>
+    <option value="Nauru">Nauru</option>
+    <option value="Nepal">Nepal</option>
+    <option value="Netherlands">Netherlands</option>
+    <option value="New Zealand">New Zealand</option>
+    <option value="Nicaragua">Nicaragua</option>
+    <option value="Niger">Niger</option>
+    <option value="Nigeria">Nigeria</option>
+    <option value="North Korea">North Korea</option>
+    <option value="North Macedonia">North Macedonia</option>
+    <option value="Norway">Norway</option>
+    <option value="Oman">Oman</option>
+    <option value="Pakistan">Pakistan</option>
+    <option value="Palau">Palau</option>
+    <option value="Palestine">Palestine</option>
+    <option value="Panama">Panama</option>
+    <option value="Papua New Guinea">Papua New Guinea</option>
+    <option value="Paraguay">Paraguay</option>
+    <option value="Peru">Peru</option>
+    <option value="Philippines">Philippines</option>
+    <option value="Poland">Poland</option>
+    <option value="Portugal">Portugal</option>
+    <option value="Qatar">Qatar</option>
+    <option value="Romania">Romania</option>
+    <option value="Russia">Russia</option>
+    <option value="Rwanda">Rwanda</option>
+    <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+    <option value="Saint Lucia">Saint Lucia</option>
+    <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+    <option value="Samoa">Samoa</option>
+    <option value="San Marino">San Marino</option>
+    <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+    <option value="Saudi Arabia">Saudi Arabia</option>
+    <option value="Senegal">Senegal</option>
+    <option value="Serbia">Serbia</option>
+    <option value="Seychelles">Seychelles</option>
+    <option value="Sierra Leone">Sierra Leone</option>
+    <option value="Singapore">Singapore</option>
+    <option value="Slovakia">Slovakia</option>
+    <option value="Slovenia">Slovenia</option>
+    <option value="Solomon Islands">Solomon Islands</option>
+    <option value="Somalia">Somalia</option>
+    <option value="South Africa">South Africa</option>
+    <option value="South Korea">South Korea</option>
+    <option value="South Sudan">South Sudan</option>
+    <option value="Spain">Spain</option>
+    <option value="Sri Lanka">Sri Lanka</option>
+    <option value="Sudan">Sudan</option>
+    <option value="Suriname">Suriname</option>
+    <option value="Sweden">Sweden</option>
+    <option value="Switzerland">Switzerland</option>
+    <option value="Syria">Syria</option>
+    <option value="Tajikistan">Tajikistan</option>
+    <option value="Tanzania">Tanzania</option>
+    <option value="Thailand">Thailand</option>
+    <option value="Timor-Leste">Timor-Leste</option>
+    <option value="Togo">Togo</option>
+    <option value="Tonga">Tonga</option>
+    <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+    <option value="Tunisia">Tunisia</option>
+    <option value="Turkey">Turkey</option>
+    <option value="Turkmenistan">Turkmenistan</option>
+    <option value="Tuvalu">Tuvalu</option>
+    <option value="Uganda">Uganda</option>
+    <option value="Ukraine">Ukraine</option>
+    <option value="United Arab Emirates">United Arab Emirates</option>
+    <option value="United Kingdom">United Kingdom</option>
+    <option value="United States">United States</option>
+    <option value="Uruguay">Uruguay</option>
+    <option value="Uzbekistan">Uzbekistan</option>
+    <option value="Vanuatu">Vanuatu</option>
+    <option value="Vatican City">Vatican City</option>
+    <option value="Venezuela">Venezuela</option>
+    <option value="Vietnam">Vietnam</option>
+    <option value="Yemen">Yemen</option>
+    <option value="Zambia">Zambia</option>
+    <option value="Zimbabwe">Zimbabwe</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
 
           <div>
             <label for="reg-password" class="mb-1 block text-xs font-semibold text-slate-300">Password</label>
@@ -292,9 +511,13 @@
       <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500"></div>
       <div class="p-7 sm:p-8">
         <div class="flex items-center justify-between pb-3">
-          <div>
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">EMAIL VERIFICATION</p>
-            <h2 class="text-xl font-extrabold text-white">Verify your email</h2>
+          <div class="flex items-center gap-3">
+            <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+              class="h-10 w-10 rounded-xl object-cover border border-indigo-400/30 shadow-md" />
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">EMAIL VERIFICATION</p>
+              <h2 class="text-xl font-extrabold text-white">Verify your email</h2>
+            </div>
           </div>
           <button type="button" onclick="closeModal('verify-modal')" class="h-8 w-8 rounded-full bg-slate-900 border border-slate-400/20 text-slate-400 hover:text-white" aria-label="Close verification">×</button>
         </div>
@@ -337,9 +560,9 @@
 
     const CURRENT_USER_KEY = 'currentUser';
 
-    const EMAILJS_SERVICE_ID = 'service_mfx9ion';
-    const EMAILJS_TEMPLATE_ID = 'template_40vu8di';
-    const EMAILJS_PUBLIC_KEY = 'qI3WHVzvggbLvVgGX';
+    const EMAILJS_SERVICE_ID = 'service_7p4857t';
+    const EMAILJS_TEMPLATE_ID = 'template_tiqro8k';
+    const EMAILJS_PUBLIC_KEY = '3aFDeb-pSJC6jDHip';
 
     let pendingUserData = null;
 
@@ -632,7 +855,111 @@
       }
     });
 
-    document.addEventListener('DOMContentLoaded', updateAuthState);
+    // ==========================================
+    // CONTINUOUS SCROLLING USER REVIEWS
+    // ==========================================
+    const testimonials = [
+      {
+        initial: 'L',
+        name: 'Lúcia',
+        city: 'Maputo',
+        lang: 'Português',
+        quote: 'Comecei ontem à noite. Já fiz $37 na sessão da manhã.',
+        stars: 5,
+        pnl: '+$37'
+      },
+      {
+        initial: 'A',
+        name: 'Amina',
+        city: 'Dar es Salaam',
+        lang: 'Kiswahili',
+        quote: 'Nilianza jana tu. Bot ya Rise na Fall imenipa $48 leo. Sio kila trade inashinda, lakini inaendelea vizuri.',
+        stars: 5,
+        pnl: '+$48'
+      },
+      {
+        initial: 'J',
+        name: 'Juma',
+        city: 'Mombasa',
+        lang: 'Kiswahili',
+        quote: 'Nimeacha Speed Lab ikiendesha nikiwa kazini. Wiki hii nimepata $126.',
+        stars: 5,
+        pnl: '+$126'
+      },
+      {
+        initial: 'N',
+        name: 'Neema',
+        city: 'Arusha',
+        lang: 'Kiswahili',
+        quote: 'Rahisi hata kwa simu. Leo nimeongeza $102 kabla ya jioni.',
+        stars: 4,
+        pnl: '+$102'
+      },
+      {
+        initial: 'K',
+        name: 'Kevin',
+        city: 'Nakuru',
+        lang: 'Kiswahili',
+        quote: 'Hii kitu ni poa. Nimekata $95 leo, polepole bila kukimbilia.',
+        stars: 5,
+        pnl: '+$95'
+      },
+      {
+        initial: 'S',
+        name: 'Silva',
+        city: 'Beira',
+        lang: 'Português',
+        quote: 'Estratégia estável e simples de acompanhar durante o dia.',
+        stars: 4,
+        pnl: '+$62'
+      }
+    ];
+
+    function renderTestimonials() {
+      const row = document.getElementById('cardsRow');
+      if (!row) return;
+
+      const repeated = [...testimonials, ...testimonials];
+
+      row.innerHTML = repeated
+        .map((t) => {
+          const starString = '★'.repeat(t.stars) + '☆'.repeat(5 - t.stars);
+          return `
+            <article class="w-[245px] shrink-0 flex flex-col justify-between min-h-[180px] p-4 rounded-xl bg-gradient-to-b from-[#101c2e]/90 to-[#080f1b]/95 border border-slate-400/15 hover:border-teal-400/35 hover:-translate-y-0.5 transition text-left">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-full grid place-items-center text-xs font-bold text-indigo-100 bg-indigo-500/20 border border-indigo-400/30 shrink-0">
+                      ${t.initial}
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <span class="text-xs font-bold text-slate-100 truncate">${t.name}</span>
+                      <span class="text-[11px] text-slate-500 truncate">${t.city}</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/25 shrink-0">
+                    ${t.lang}
+                  </span>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-300 mb-4">${t.quote}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-amber-400 text-xs tracking-wider" aria-label="${t.stars} out of 5 stars">${starString}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30">
+                  ${t.pnl}
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAuthState();
+      renderTestimonials();
+    });
     updateAuthState();
   </script>
 </body>

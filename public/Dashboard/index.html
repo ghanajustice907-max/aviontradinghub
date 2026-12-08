@@ -46,16 +46,16 @@
             padding-bottom: 175px;
         }
         
-         ::-webkit-scrollbar {
+        ::-webkit-scrollbar {
             width: 4px;
             height: 4px;
         }
         
-         ::-webkit-scrollbar-track {
+        ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
         
-         ::-webkit-scrollbar-thumb {
+        ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
@@ -126,7 +126,7 @@
         #chartStage button {
             pointer-events: auto;
         }
-        /* ---------- FLOATING CHAT SUPPORT BUBBLE ---------- */
+        /* ---------- FLOATING CHAT SUPPORT BUBBLE (opens Telegram) ---------- */
         
         #chatSupportBtn {
             position: fixed;
@@ -178,116 +178,6 @@
             z-index: 2;
             pointer-events: none;
         }
-        /* ---------- CHAT DRAWER POSITIONING ---------- */
-        
-        #supportChatModal {
-            position: fixed !important;
-            bottom: 120px !important;
-            right: 16px !important;
-            left: auto !important;
-            top: auto !important;
-            z-index: 1003 !important;
-            width: 320px !important;
-            max-width: calc(100vw - 32px) !important;
-            max-height: calc(100vh - 110px - 120px) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            overflow: hidden !important;
-        }
-        
-        #supportChatModal.hidden {
-            display: none !important;
-        }
-        /* ---------- CHAT DRAWER HEADER / CLOSE BUTTON ---------- */
-        
-        #chatHeader {
-            flex: 0 0 auto !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            gap: 12px !important;
-            padding: 14px 16px !important;
-            background: #111827 !important;
-            overflow: visible !important;
-            position: relative !important;
-            z-index: 5 !important;
-        }
-        
-        #chatHeader h3 {
-            flex: 1 1 auto !important;
-            min-width: 0 !important;
-            white-space: nowrap !important;
-            overflow: hidden !important;
-            text-overflow: ellipsis !important;
-            color: #ffffff !important;
-            font-size: 14px !important;
-            font-weight: 700 !important;
-            margin: 0 !important;
-        }
-        
-        #chatCloseBtn {
-            flex: 0 0 auto !important;
-            width: 32px !important;
-            height: 32px !important;
-            min-width: 32px !important;
-            min-height: 32px !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            background: rgba(255, 255, 255, 0.15) !important;
-            border: 1px solid rgba(255, 255, 255, 0.35) !important;
-            border-radius: 50% !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            cursor: pointer !important;
-            overflow: visible !important;
-            position: relative !important;
-            z-index: 10 !important;
-        }
-        
-        #chatCloseBtn:hover {
-            background: rgba(255, 255, 255, 0.3) !important;
-        }
-        
-        #chatCloseBtn svg {
-            width: 18px !important;
-            height: 18px !important;
-            stroke: #ffffff !important;
-            fill: none !important;
-            stroke-width: 3 !important;
-            stroke-linecap: round !important;
-            pointer-events: none;
-            display: block;
-        }
-        /* ---------- CHAT MESSAGE LIST: internal scrolling ---------- */
-        
-        #chatMessagesList {
-            flex: 1 1 auto !important;
-            min-height: 0 !important;
-            overflow-y: auto !important;
-            -webkit-overflow-scrolling: touch;
-        }
-        /* ---------- CHAT INPUT: typed text fully visible ---------- */
-        
-        #chatInputBox {
-            color: #0f172a !important;
-            background: #f1f5f9 !important;
-            caret-color: #0f172a;
-            font-size: 13px;
-            font-weight: 600;
-        }
-        
-        #chatInputBox::placeholder {
-            color: #94a3b8 !important;
-            font-weight: 400;
-            opacity: 1 !important;
-        }
-        
-        #chatInputBox:focus {
-            outline: none !important;
-            border-color: #3b82f6 !important;
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35) !important;
-        }
     </style>
 </head>
 
@@ -299,7 +189,8 @@
         <header class="bg-slate-900 rounded-xl p-2 border border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 md:gap-3">
                 <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 text-amber-400 font-bold text-sm tracking-wider shadow-inner">
-                    <div class="w-5 h-5 rounded-full border border-amber-400 flex items-center justify-center text-[10px] font-black bg-slate-900">AX</div>
+                    <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+                        class="w-5 h-5 rounded-full object-cover border border-amber-400" />
                     <span class="text-white text-xs font-bold tracking-wider">AXIONTRADEHUB</span>
                 </a>
             </div>
@@ -392,7 +283,7 @@
                     </button>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="feedStatusText">AXIONTRADEHUB feed active</span>
+                        <span id="feedStatusText">AXIONTRADEHUB feed active</span>
                     </span>
                 </div>
             </div>
@@ -472,32 +363,10 @@
         </nav>
     </div>
 
-    <!-- FLOATING SUPPORT CHAT BUTTON (speech-bubble style) -->
-    <button id="chatSupportBtn" onclick="toggleSupportChat()" aria-label="Open Chat Support">
+    <!-- FLOATING SUPPORT BUTTON — opens Telegram chat with @axion_trades -->
+    <button id="chatSupportBtn" onclick="openTelegramSupport()" aria-label="Chat Support on Telegram">
         <span>Chat<br>Support</span>
     </button>
-
-    <!-- CHAT DRAWER PANEL (positioning controlled by #supportChatModal CSS) -->
-    <div id="supportChatModal" class="hidden bg-white rounded-3xl shadow-2xl border border-gray-200 animate-fadeIn">
-        <div id="chatHeader">
-            <h3>AXIONTRADEHUB Live Support</h3>
-            <button id="chatCloseBtn" onclick="toggleSupportChat()" aria-label="Close chat" type="button">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="5" y1="5" x2="19" y2="19"></line>
-                    <line x1="19" y1="5" x2="5" y2="19"></line>
-                </svg>
-            </button>
-        </div>
-
-        <div id="chatMessagesList" class="p-4 space-y-3 bg-gray-50 text-xs">
-            <div class="text-center text-gray-400">Loading conversation...</div>
-        </div>
-
-        <div class="p-3 bg-white border-t border-gray-200 flex gap-2 flex-shrink-0">
-            <input type="text" id="chatInputBox" placeholder="Type your message..." class="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none">
-            <button onclick="sendUserChatMessage()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs transition-all flex-shrink-0">Send</button>
-        </div>
-    </div>
 
     <!-- TRADEXORA AI MODAL (Trades-page style) -->
     <div id="aiModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[900] flex items-center justify-center p-4" style="pointer-events:auto;">
@@ -603,7 +472,7 @@
         'use strict';
 
         /* =====================================================================
-           TRADEXORA SHARED SYNC LAYER (TX)
+           AXIONTRADEHUB SHARED SYNC LAYER (TX)
            Shared localStorage keys: tradexora_trades / tradexora_account
            ===================================================================== */
         const TX_TRADES_KEY = 'tradexora_trades';
@@ -832,6 +701,12 @@
         const OSC_TICK_MS = 700;
         const OSC_STRENGTH = 0.004;
         const OSC_BIAS = -0.02;
+
+        const TELEGRAM_SUPPORT_URL = 'https://t.me/axion_trades';
+
+        function openTelegramSupport() {
+            window.open(TELEGRAM_SUPPORT_URL, '_blank', 'noopener');
+        }
 
         const timeframeData = {
             Minutes: [{
@@ -1289,7 +1164,7 @@
                 tdFailures = 0;
                 tdBackoffUntil = 0;
                 tdBackoffMs = 0;
-                setFeedStatus('TRADEXORA feed active');
+                setFeedStatus('AXIONTRADEHUB feed active');
                 updateTradesBadge();
             } catch (e) {
                 if (e.is429) {
@@ -2165,7 +2040,7 @@
             const freeMargin = balance - openMarginUsedFor(accountType);
 
             if (accountType === 'Real' && balance <= 0) {
-                showToast('TRADEXORA AI', 'Real account balance is $0.00. Deposit required.', 'error');
+                showToast('AXIONTRADEHUB AI', 'Real account balance is $0.00. Deposit required.', 'error');
                 closeAiModal();
                 setTimeout(() => {
                     window.location.href = '../deposit/index.html';
@@ -2238,7 +2113,7 @@
         function toggleAutoTrade() {
             aiAutoTrade = !aiAutoTrade;
             renderAutoTradeBtn();
-            showToast('TRADEXORA AI', aiAutoTrade ? 'Auto-execution ON' : 'Auto-execution OFF', aiAutoTrade ? 'success' : 'info');
+            showToast('AXIONTRADEHUB AI', aiAutoTrade ? 'Auto-execution ON' : 'Auto-execution OFF', aiAutoTrade ? 'success' : 'info');
         }
 
         function ema(values, period) {
@@ -2438,142 +2313,6 @@
             renderOpenPositions();
             updateTradesBadge();
         });
-
-        /* ---------- SUPPORT CHAT (OPTIMISTIC SEND) ---------- */
-        function toggleSupportChat() {
-            const modal = document.getElementById('supportChatModal');
-            const btn = document.getElementById('chatSupportBtn');
-            modal.classList.toggle('hidden');
-            if (!modal.classList.contains('hidden')) {
-                btn.style.display = 'none';
-                fetchChatMessages();
-            } else {
-                btn.style.display = 'flex';
-            }
-        }
-
-        function renderChatMessages(messages) {
-            const list = document.getElementById('chatMessagesList');
-            if (!list) return;
-
-            if (!Array.isArray(messages) || messages.length === 0) {
-                list.innerHTML = '<div class="text-center text-gray-400 mt-10">How can we help you today? Send a message to start chatting with an admin.</div>';
-                return;
-            }
-
-            const esc = (s) => {
-                const d = document.createElement('div');
-                d.textContent = String(s == null ? '' : s);
-                return d.innerHTML;
-            };
-
-            list.innerHTML = messages.map(m => `
-                <div class="flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}">
-                    <div class="max-w-[75%] px-3.5 py-2 rounded-2xl ${m.sender === 'user' ? 'bg-blue-600 text-white rounded-br-xs' : 'bg-white text-gray-800 border border-gray-200 rounded-bl-xs shadow-xs'}">
-                        ${esc(m.message)}
-                    </div>
-                    <span class="text-[9px] text-gray-400 mt-0.5 px-1">${m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}) : ''}</span>
-                </div>
-            `).join('');
-            list.scrollTop = list.scrollHeight;
-        }
-
-        async function fetchChatMessages() {
-            const userId = localStorage.getItem('tradexora_user_id') || localStorage.getItem('userId');
-            if (!userId) return;
-
-            try {
-                const resp = await fetch(`/api/auth/chat/${encodeURIComponent(userId)}`);
-                const data = await resp.json();
-
-                const messages = Array.isArray(data) ? data :
-                    (data.messages || data.data || data.chats || []);
-
-                renderChatMessages(messages);
-            } catch (err) {
-                console.error('Chat load error:', err);
-            }
-        }
-
-        function appendOptimisticMessage(message) {
-            const list = document.getElementById('chatMessagesList');
-            if (!list) return;
-
-            const placeholder = list.querySelector('.text-center.text-gray-400');
-            if (placeholder) placeholder.remove();
-
-            const esc = (s) => {
-                const d = document.createElement('div');
-                d.textContent = String(s == null ? '' : s);
-                return d.innerHTML;
-            };
-
-            const row = document.createElement('div');
-            row.className = 'flex flex-col items-end';
-            row.setAttribute('data-optimistic', '1');
-            row.innerHTML = `
-                <div class="max-w-[75%] px-3.5 py-2 rounded-2xl bg-blue-600 text-white rounded-br-xs">
-                    ${esc(message)}
-                </div>
-                <span class="text-[9px] text-gray-400 mt-0.5 px-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}</span>
-            `;
-            list.appendChild(row);
-            list.scrollTop = list.scrollHeight;
-        }
-
-        async function sendUserChatMessage() {
-            const input = document.getElementById('chatInputBox');
-            const message = input.value.trim();
-            const userId = localStorage.getItem('tradexora_user_id') || localStorage.getItem('userId');
-
-            if (!message || !userId) {
-                if (!userId) showToast('Chat', 'Please log in to use chat support', 'error');
-                return;
-            }
-
-            input.value = '';
-            appendOptimisticMessage(message);
-
-            try {
-                const res = await fetch('/api/auth/chat/send', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        userId,
-                        sender: 'user',
-                        message
-                    })
-                });
-                if (!res.ok) throw new Error('Send failed HTTP ' + res.status);
-
-                fetchChatMessages();
-            } catch (err) {
-                console.error('Send message error:', err);
-                showToast('Chat', 'Message may not have been delivered. Retrying sync…', 'error');
-                const row = document.querySelector('[data-optimistic]:last-of-type');
-                if (row) {
-                    const bubble = row.querySelector('div');
-                    bubble.classList.add('opacity-60');
-                    bubble.title = 'Delivery uncertain — will retry on next sync';
-                }
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const box = document.getElementById('chatInputBox');
-            if (box) box.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') sendUserChatMessage();
-            });
-        });
-
-        setInterval(() => {
-            const modal = document.getElementById('supportChatModal');
-            if (modal && !modal.classList.contains('hidden')) {
-                fetchChatMessages();
-            }
-        }, 4000);
 
         /* ---------- INIT ---------- */
         window.onload = function() {

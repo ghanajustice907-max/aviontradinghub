@@ -37,16 +37,16 @@
     </script>
 
     <style>
-         :root {
+        :root {
             --safe-t: env(safe-area-inset-top, 0px);
             --safe-b: env(safe-area-inset-bottom, 0px);
             --safe-r: env(safe-area-inset-right, 0px);
         }
-        
+
         html {
             overscroll-behavior: none;
         }
-        
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #ffffff;
@@ -54,56 +54,56 @@
             -webkit-tap-highlight-color: transparent;
             padding-bottom: calc(7rem + var(--safe-b));
         }
-        
+
         nav a,
         button,
         #accountDropdownBtn {
             -webkit-user-select: none;
             user-select: none;
         }
-        
+
         .card-hover {
             transition: all 0.2s ease-in-out;
         }
-        
+
         .card-hover:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
             border-color: #cbd5e1;
         }
-        
+
         .bottom-nav {
             bottom: calc(1rem + var(--safe-b));
         }
-        
+
         #toast {
             top: calc(1rem + var(--safe-t));
             right: calc(1rem + var(--safe-r));
             z-index: 60;
         }
-        
+
         #accountDropdown {
             max-width: calc(100vw - 2rem);
         }
-        
-         ::-webkit-scrollbar {
+
+        ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
-        
-         ::-webkit-scrollbar-track {
+
+        ::-webkit-scrollbar-track {
             background: #f8fafc;
         }
-        
-         ::-webkit-scrollbar-thumb {
+
+        ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 3px;
         }
-        
+
         .page-view {
             display: none;
         }
-        
+
         .page-view.active {
             display: block;
         }
@@ -123,10 +123,9 @@
                     <span>Back</span>
                 </a>
 
-                <a href="../TradesChart/index.html" class="flex shrink-0 items-center gap-2" aria-label="TRADEXORA home">
-                    <span class="w-9 h-9 shrink-0 rounded-xl bg-black text-amber-400 flex items-center justify-center border border-amber-500/30 shadow-sm">
-                        <i class="fa-solid fa-chart-line text-sm" aria-hidden="true"></i>
-                    </span>
+                <a href="../TradesChart/index.html" class="flex shrink-0 items-center gap-2" aria-label="AXIONTRADEHUB home">
+                    <img src="axiontrade.jpg" alt="AXIONTRADEHUB logo"
+                        class="w-9 h-9 shrink-0 rounded-xl object-cover border border-amber-500/30 shadow-sm" />
                     <span class="whitespace-nowrap text-sm sm:text-base font-extrabold tracking-tight text-gray-900">
                         AXIONTRADEHUB
                     </span>
@@ -864,7 +863,7 @@
             document.querySelectorAll('.pageTitleName').forEach(el => {
                 el.textContent = fullName;
             });
-            document.title = 'TRADEXORA Trading - More / ' + fullName;
+            document.title = 'AXIONTRADEHUB Trading - More / ' + fullName;
 
             const nameDisp = document.getElementById('profileNameDisplay');
             const emailDisp = document.getElementById('profileEmailDisplay');
